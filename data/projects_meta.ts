@@ -15,6 +15,18 @@ export type ProjectsMeta = Record<string, ProjectMetaItem>;
 const SHSCRIPTHUB_RELEASE_V3_5 = 'https://github.com/leobrqz/ShScriptHub/releases/tag/v3.5.0';
 
 export const projects_meta: ProjectsMeta = {
+  Windfull: {
+    displayName: 'WindFull',
+    language: 'Dart',
+    libraries: ['Flutter'],
+    tools: [],
+    labels: [{ type: 'new' }],
+    preferLocalizedDescription: true,
+    description: {
+      en: 'An Android app for controlling Samsung WindFree air conditioners through a Windows host on the local network.',
+      pt: 'Aplicativo para controlar ar-condicionados Samsung WindFree pelo Android, usando um host Windows na rede local.',
+    },
+  },
   LyricsExtension: {
     displayName: 'Lyrics, Please',
     language: 'JavaScript',

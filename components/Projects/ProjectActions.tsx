@@ -8,8 +8,10 @@ import styles from './ProjectActions.module.css';
 
 const LYRICS_REPOSITORY = 'LyricsExtension';
 const REMOTE_CONTROL_REPOSITORY = 'OpenRemoteControl';
+const WINDFULL_REPOSITORY = 'Windfull';
 const LYRICS_INSTALL_URL = 'https://addons.mozilla.org/en-US/firefox/addon/lyrics-please/';
 const REMOTE_CONTROL_RELEASES_URL = 'https://github.com/leobrqz/OpenRemoteControl/releases';
+const WINDFULL_RELEASES_URL = 'https://github.com/leobrqz/Windfull/releases/latest';
 
 export function ProjectActions({
   repoName,
@@ -57,12 +59,15 @@ export function ProjectActions({
     );
   }
 
-  if (repoName === REMOTE_CONTROL_REPOSITORY) {
+  if (repoName === REMOTE_CONTROL_REPOSITORY || repoName === WINDFULL_REPOSITORY) {
+    const releasesUrl =
+      repoName === WINDFULL_REPOSITORY ? WINDFULL_RELEASES_URL : REMOTE_CONTROL_RELEASES_URL;
+
     return (
       <div className={actionsClassName}>
         <a
           className={styles.actionLink}
-          href={REMOTE_CONTROL_RELEASES_URL}
+          href={releasesUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
