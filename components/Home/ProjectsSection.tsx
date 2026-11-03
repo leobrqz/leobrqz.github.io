@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { IconArrowRight } from '@tabler/icons-react';
 import { ProjectActions } from '@/components/Projects/ProjectActions';
 import { ProjectLabels } from '@/components/Projects/ProjectLabels';
+import { ProjectLogo } from '@/components/Projects/ProjectLogo';
 import { getFallbackProjects } from '@/data/project_fallback';
 import { t, type Lang } from '@/lib/i18n';
 import { useProjects } from '@/lib/use-projects';
@@ -48,6 +49,7 @@ export function ProjectsSection({ lang }: { lang: Lang }) {
               <ProjectPreview kind={PROJECT_PREVIEWS[project.name] ?? 'repository'} />
               <div className={styles.projectCopy}>
                 <h3 className={styles.projectTitle}>
+                  <ProjectLogo repoName={project.name} />
                   {project.name === 'LyricsExtension' ? (
                     <a href={project.html_url} target="_blank" rel="noopener noreferrer">
                       {project.displayName ?? project.name}

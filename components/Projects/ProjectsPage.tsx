@@ -11,6 +11,7 @@ import { t, type Lang } from '@/lib/i18n';
 import { useProjects } from '@/lib/use-projects';
 import { ProjectActions } from './ProjectActions';
 import { ProjectLabels } from './ProjectLabels';
+import { ProjectLogo } from './ProjectLogo';
 import { ProjectReadme } from './ProjectReadme';
 import styles from './ProjectsPage.module.css';
 
@@ -168,6 +169,7 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
                     <div className={styles.projectHeader}>
                       <div className={styles.projectHeading}>
                         <div className={styles.projectTopline}>
+                          <ProjectLogo repoName={project.name} />
                           <Anchor
                             href={project.html_url}
                             target="_blank"
