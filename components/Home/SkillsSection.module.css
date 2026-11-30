@@ -1,6 +1,6 @@
 .skillsGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   row-gap: 24px;
 }
 
@@ -10,7 +10,7 @@
   border-left: 1px solid var(--home-line);
 }
 
-.skillGroup:nth-child(4n + 1) {
+.skillGroup:nth-child(3n + 1) {
   padding-left: 0;
   border-left: 0;
 }

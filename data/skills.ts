@@ -1,6 +1,5 @@
 export interface SkillItem {
   name: string;
-  translations?: { pt?: string; en?: string };
   icon_url?: string;
   simple_icon?: string;
   icon?: string;
@@ -10,9 +9,7 @@ export interface SkillsData {
   languages: SkillItem[];
   backend: SkillItem[];
   frontend: SkillItem[];
-  mobile: SkillItem[];
   ai_automations: SkillItem[];
-  quality_methods: SkillItem[];
   data: SkillItem[];
   cloud_devops: SkillItem[];
 }
@@ -41,8 +38,6 @@ export const skills: SkillsData = {
     { name: 'FastAPI', simple_icon: 'fastapi' },
     { name: 'SQLAlchemy', simple_icon: 'sqlalchemy' },
     { name: 'Prisma' },
-    { name: 'REST APIs', translations: { pt: 'APIs REST' } },
-    { name: 'GraphQL APIs', translations: { pt: 'APIs GraphQL' } },
     { name: 'PostgreSQL', simple_icon: 'postgresql' },
     { name: 'pgvector', simple_icon: 'postgresql' },
     { name: 'MySQL', simple_icon: 'mysql' },
@@ -54,31 +49,19 @@ export const skills: SkillsData = {
     { name: 'Next.js', simple_icon: 'nextdotjs' },
     { name: 'Tailwind CSS', simple_icon: 'tailwindcss' },
     { name: 'Vite', simple_icon: 'vite' },
+    { name: 'Flutter' },
   ],
-  mobile: [{ name: 'Flutter' }],
   ai_automations: [
     { name: 'LangChain', simple_icon: 'langchain' },
-    { name: 'RAG' },
     {
       name: 'OpenAI',
       icon_url: 'https://www.svgrepo.com/show/306500/openai.svg',
     },
     { name: 'OpenAI Agents SDK', simple_icon: 'openai' },
-    { name: 'MCP' },
     { name: 'n8n' },
     { name: 'HuggingFace', simple_icon: 'huggingface' },
     { name: 'BeautifulSoup' },
     { name: 'Pinecone' },
-  ],
-  quality_methods: [
-    { name: 'Automated Testing', translations: { pt: 'Testes automatizados' } },
-    {
-      name: 'Unit & Integration Testing',
-      translations: { pt: 'Testes unitários e de integração' },
-    },
-    { name: 'TDD' },
-    { name: 'Playwright', simple_icon: 'playwright' },
-    { name: 'Agile Methods', translations: { pt: 'Metodologias ágeis' } },
   ],
   data: [
     { name: 'Scikit-learn', simple_icon: 'scikitlearn' },
@@ -96,5 +79,6 @@ export const skills: SkillsData = {
     { name: 'Docker', simple_icon: 'docker' },
     { name: 'Git', simple_icon: 'git' },
     { name: 'Linux', simple_icon: 'linux' },
+    { name: 'Playwright', simple_icon: 'playwright' },
   ],
 };
