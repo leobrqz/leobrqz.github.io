@@ -11,6 +11,8 @@ const LOCAL_ICONS: Record<string, string> = {
   AWS: 'aws',
 };
 
+const DATABASE_SKILLS = new Set(['Pinecone', 'Prisma', 'pgvector']);
+
 export function SkillIcon({ skill }: { skill: SkillItem }) {
   const iconName = skill.simple_icon ?? LOCAL_ICONS[skill.name];
 
@@ -28,6 +30,9 @@ export function SkillIcon({ skill }: { skill: SkillItem }) {
     );
   }
 
-  const Fallback = skill.name === 'BeautifulSoup' ? IconBracketsAngle : IconDatabase;
+  const Fallback =
+    skill.name === 'BeautifulSoup' || !DATABASE_SKILLS.has(skill.name)
+      ? IconBracketsAngle
+      : IconDatabase;
   return <Fallback size={20} stroke={1.5} aria-hidden="true" />;
 }

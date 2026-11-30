@@ -49,6 +49,17 @@ export const projects_meta: ProjectsMeta = {
       pt: 'Aplicativo Android que controla um PC Windows como mouse, teclado e controle de mídia pela rede local, com pareamento por QR code e descoberta de dispositivos.',
     },
   },
+  OurHome: {
+    displayName: 'OurHome',
+    language: 'TypeScript',
+    libraries: ['React', 'Fastify', 'SQLite', 'Capacitor'],
+    tools: [],
+    preferLocalizedDescription: true,
+    description: {
+      en: 'A shared household management web and Android app in development for tracking inventory, shopping, tasks and expenses.',
+      pt: 'Aplicativo web e Android em desenvolvimento para organizar estoque, compras, tarefas e despesas de uma casa compartilhada.',
+    },
+  },
   'TrackLyrics-ytdlp': {
     libraries: ['beautifulsoup4', 'yt-dlp', 'curl_cffi', 'PySide6'],
     tools: [],

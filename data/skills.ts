@@ -1,5 +1,6 @@
 export interface SkillItem {
   name: string;
+  translations?: { pt?: string; en?: string };
   icon_url?: string;
   simple_icon?: string;
   icon?: string;
@@ -9,7 +10,9 @@ export interface SkillsData {
   languages: SkillItem[];
   backend: SkillItem[];
   frontend: SkillItem[];
+  mobile: SkillItem[];
   ai_automations: SkillItem[];
+  quality_methods: SkillItem[];
   data: SkillItem[];
   cloud_devops: SkillItem[];
 }
@@ -27,15 +30,21 @@ export const skills: SkillsData = {
       name: 'Java',
       icon_url: 'https://upload.wikimedia.org/wikipedia/pt/3/30/Java_programming_language_logo.svg',
     },
+    { name: 'Dart' },
     { name: 'SQL', icon_url: 'https://img.icons8.com/fluency/48/sql.png' },
     { name: 'HTML', simple_icon: 'html5' },
     { name: 'CSS', simple_icon: 'css' },
     { name: 'Solidity', simple_icon: 'solidity' },
   ],
   backend: [
+    { name: 'Node.js' },
     { name: 'FastAPI', simple_icon: 'fastapi' },
     { name: 'SQLAlchemy', simple_icon: 'sqlalchemy' },
+    { name: 'Prisma' },
+    { name: 'REST APIs', translations: { pt: 'APIs REST' } },
+    { name: 'GraphQL APIs', translations: { pt: 'APIs GraphQL' } },
     { name: 'PostgreSQL', simple_icon: 'postgresql' },
+    { name: 'pgvector', simple_icon: 'postgresql' },
     { name: 'MySQL', simple_icon: 'mysql' },
     { name: 'Supabase', simple_icon: 'supabase' },
     { name: 'Redis', simple_icon: 'redis' },
@@ -46,19 +55,30 @@ export const skills: SkillsData = {
     { name: 'Tailwind CSS', simple_icon: 'tailwindcss' },
     { name: 'Vite', simple_icon: 'vite' },
   ],
+  mobile: [{ name: 'Flutter' }],
   ai_automations: [
     { name: 'LangChain', simple_icon: 'langchain' },
+    { name: 'RAG' },
     {
       name: 'OpenAI',
       icon_url: 'https://www.svgrepo.com/show/306500/openai.svg',
     },
+    { name: 'OpenAI Agents SDK', simple_icon: 'openai' },
+    { name: 'MCP' },
+    { name: 'n8n' },
     { name: 'HuggingFace', simple_icon: 'huggingface' },
-    {
-      name: 'Playwright',
-      icon_url: 'https://playwright.dev/img/playwright-logo.svg',
-    },
     { name: 'BeautifulSoup' },
     { name: 'Pinecone' },
+  ],
+  quality_methods: [
+    { name: 'Automated Testing', translations: { pt: 'Testes automatizados' } },
+    {
+      name: 'Unit & Integration Testing',
+      translations: { pt: 'Testes unitários e de integração' },
+    },
+    { name: 'TDD' },
+    { name: 'Playwright', simple_icon: 'playwright' },
+    { name: 'Agile Methods', translations: { pt: 'Metodologias ágeis' } },
   ],
   data: [
     { name: 'Scikit-learn', simple_icon: 'scikitlearn' },

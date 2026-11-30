@@ -22,6 +22,7 @@ export const REPOSITORIES: string[] = [
   'Windfull',
   'LyricsExtension',
   'OpenRemoteControl',
+  'OurHome',
   'TrackLyrics-ytdlp',
   'JobAppliesTracker',
   'ShScriptHub',

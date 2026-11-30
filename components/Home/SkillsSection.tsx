@@ -6,9 +6,11 @@ import skillStyles from './SkillsSection.module.css';
 
 const CATEGORIES = [
   'languages',
-  'backend',
   'frontend',
+  'mobile',
+  'backend',
   'ai_automations',
+  'quality_methods',
   'data',
   'cloud_devops',
 ] as const;
@@ -29,7 +31,7 @@ export function SkillsSection({ lang }: { lang: Lang }) {
               {(skills[category] as SkillItem[]).map((skill) => (
                 <span className={skillStyles.skill} key={skill.name}>
                   <SkillIcon skill={skill} />
-                  <span>{skill.name}</span>
+                  <span>{skill.translations?.[lang] ?? skill.name}</span>
                 </span>
               ))}
             </div>
