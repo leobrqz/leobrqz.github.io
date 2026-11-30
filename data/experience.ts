@@ -11,7 +11,7 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    title: { en: 'Full Stack & AI Developer', pt: 'Full Stack & AI Developer' },
+    title: { en: 'Full Stack & AI Engineer', pt: 'Full Stack & AI Engineer' },
     company: 'InfityWorks',
     location: 'Remote',
     description: {
