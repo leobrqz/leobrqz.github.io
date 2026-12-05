@@ -49,8 +49,8 @@ export const projects_meta: ProjectsMeta = {
       pt: 'Aplicativo Android que controla um PC Windows como mouse, teclado e controle de mídia pela rede local, com pareamento por QR code e descoberta de dispositivos.',
     },
   },
-  OurHome: {
-    displayName: 'OurHome',
+  Homie: {
+    displayName: 'Homie',
     language: 'TypeScript',
     libraries: ['React', 'Fastify', 'SQLite', 'Capacitor'],
     tools: [],

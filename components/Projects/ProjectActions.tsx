@@ -7,11 +7,22 @@ import { type Lang } from '@/lib/i18n';
 import styles from './ProjectActions.module.css';
 
 const LYRICS_REPOSITORY = 'LyricsExtension';
+const ARGOS_REPOSITORY = 'argos';
+const HOMIE_REPOSITORY = 'Homie';
 const REMOTE_CONTROL_REPOSITORY = 'OpenRemoteControl';
 const WINDFULL_REPOSITORY = 'Windfull';
 const LYRICS_INSTALL_URL = 'https://addons.mozilla.org/en-US/firefox/addon/lyrics-please/';
+const ARGOS_DOWNLOAD_URL =
+  'https://github.com/leobrqz/argos/releases/latest/download/Argos-Setup-x64.exe';
+const HOMIE_RELEASES_URL = 'https://github.com/leobrqz/Homie/releases/latest';
 const REMOTE_CONTROL_RELEASES_URL = 'https://github.com/leobrqz/OpenRemoteControl/releases';
 const WINDFULL_RELEASES_URL = 'https://github.com/leobrqz/Windfull/releases/latest';
+const PROJECT_DOWNLOAD_URLS: Partial<Record<string, string>> = {
+  [ARGOS_REPOSITORY]: ARGOS_DOWNLOAD_URL,
+  [HOMIE_REPOSITORY]: HOMIE_RELEASES_URL,
+  [REMOTE_CONTROL_REPOSITORY]: REMOTE_CONTROL_RELEASES_URL,
+  [WINDFULL_REPOSITORY]: WINDFULL_RELEASES_URL,
+};
 
 export function ProjectActions({
   repoName,
@@ -59,15 +70,13 @@ export function ProjectActions({
     );
   }
 
-  if (repoName === REMOTE_CONTROL_REPOSITORY || repoName === WINDFULL_REPOSITORY) {
-    const releasesUrl =
-      repoName === WINDFULL_REPOSITORY ? WINDFULL_RELEASES_URL : REMOTE_CONTROL_RELEASES_URL;
-
+  const downloadUrl = PROJECT_DOWNLOAD_URLS[repoName];
+  if (downloadUrl) {
     return (
       <div className={actionsClassName}>
         <a
           className={styles.actionLink}
-          href={releasesUrl}
+          href={downloadUrl}
           target="_blank"
           rel="noopener noreferrer"
         >

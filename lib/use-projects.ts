@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GITHUB_USERNAME, REPOSITORIES } from '@/config/site';
-import { projects_meta, type ProjectLabel } from '@/data/projects_meta';
 import { getFallbackProjects } from '@/data/project_fallback';
+import { projects_meta, type ProjectLabel } from '@/data/projects_meta';
 import {
   fetchLanguages,
   fetchReadmeHtml,
@@ -100,19 +100,19 @@ export function useProjects(lang: Lang = 'pt'): {
       );
       const fallbackProjects = getFallbackProjects(lang);
       const argosFallback = fallbackProjects.find((project) => project.name === 'argos');
-      const ourHomeFallback = fallbackProjects.find((project) => project.name === 'OurHome');
+      const homieFallback = fallbackProjects.find((project) => project.name === 'Homie');
       const projectsWithArgos =
         argosFallback && !withLangs.some((project) => project.name === argosFallback.name)
           ? [argosFallback, ...withLangs]
           : withLangs;
       const argosIndex = projectsWithArgos.findIndex((project) => project.name === 'argos');
-      const ourHomeIndex = argosIndex < 0 ? 0 : argosIndex + 1;
+      const homieIndex = argosIndex < 0 ? 0 : argosIndex + 1;
       const projects =
-        ourHomeFallback && !projectsWithArgos.some((project) => project.name === ourHomeFallback.name)
+        homieFallback && !projectsWithArgos.some((project) => project.name === homieFallback.name)
           ? [
-              ...projectsWithArgos.slice(0, ourHomeIndex),
-              ourHomeFallback,
-              ...projectsWithArgos.slice(ourHomeIndex),
+              ...projectsWithArgos.slice(0, homieIndex),
+              homieFallback,
+              ...projectsWithArgos.slice(homieIndex),
             ]
           : projectsWithArgos;
       setState({ status: 'success', projects });

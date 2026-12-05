@@ -20,7 +20,7 @@ export const TECHSTARS_PDF_URL = `https://raw.githubusercontent.com/${GITHUB_USE
 
 export const REPOSITORIES: string[] = [
   'argos',
-  'OurHome',
+  'Homie',
   'Windfull',
   'LyricsExtension',
   'OpenRemoteControl',

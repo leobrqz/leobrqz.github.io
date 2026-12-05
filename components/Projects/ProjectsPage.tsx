@@ -18,6 +18,9 @@ import styles from './ProjectsPage.module.css';
 export type ProjectsPageProps = { lang: Lang };
 type ReadmeState =
   { status: 'idle' | 'loading' | 'none' | 'error' } | { status: 'html'; html: string };
+const PROJECT_HASH_ALIASES: Record<string, string> = {
+  'project-OurHome': 'project-Homie',
+};
 
 function formatDate(iso: string, lang: Lang): string {
   const date = new Date(iso);
@@ -78,7 +81,8 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
     if (!activeHash || handledHashes.current.has(activeHash)) {
       return;
     }
-    const project = projects.find(({ name }) => `project-${name}` === activeHash);
+    const canonicalHash = PROJECT_HASH_ALIASES[activeHash] ?? activeHash;
+    const project = projects.find(({ name }) => `project-${name}` === canonicalHash);
     if (!project) {
       return;
     }
