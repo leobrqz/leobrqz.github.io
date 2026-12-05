@@ -24,7 +24,11 @@ function getSummary(projectName: string, lang: Lang): string {
   return projects_meta[projectName]?.description?.[lang] ?? '';
 }
 
-const FALLBACK_NAMES = REPOSITORIES.filter(
+const LOCAL_ONLY_NAMES = Object.entries(projects_meta)
+  .filter(([, meta]) => meta.isPrivate)
+  .map(([name]) => name);
+
+const FALLBACK_NAMES = [...REPOSITORIES, ...LOCAL_ONLY_NAMES].filter(
   (name) => Boolean(getSummary(name, 'en')) || Boolean(getSummary(name, 'pt'))
 );
 
@@ -38,7 +42,7 @@ export function getFallbackProjects(lang: Lang): EnrichedProject[] {
     return {
       name,
       displayName: meta?.displayName,
-      html_url: `https://github.com/${GITHUB_USERNAME}/${name}`,
+      html_url: meta?.isPrivate ? undefined : `https://github.com/${GITHUB_USERNAME}/${name}`,
       description: getSummary(name, lang),
       updated_at: '',
       language: technologies[0] ?? null,
@@ -47,6 +51,7 @@ export function getFallbackProjects(lang: Lang): EnrichedProject[] {
       libraries: meta?.libraries ?? technologies.slice(1, 4),
       tools: meta?.tools ?? [],
       labels: meta?.labels ?? [],
+      isPrivate: meta?.isPrivate ?? false,
     };
   });
 }

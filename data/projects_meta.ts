@@ -5,6 +5,7 @@ export interface ProjectMetaItem {
   tools: string[];
   displayName?: string;
   language?: string;
+  isPrivate?: boolean;
   labels?: ProjectLabel[];
   description?: { en: string; pt: string };
   preferLocalizedDescription?: boolean;
@@ -58,6 +59,18 @@ export const projects_meta: ProjectsMeta = {
     description: {
       en: 'A shared household management web and Android app in development for tracking inventory, shopping, tasks and expenses.',
       pt: 'Aplicativo web e Android em desenvolvimento para organizar estoque, compras, tarefas e despesas de uma casa compartilhada.',
+    },
+  },
+  Argos: {
+    language: 'TypeScript',
+    libraries: ['React', 'Express', 'SQLite'],
+    tools: ['Node.js'],
+    isPrivate: true,
+    labels: [{ type: 'new' }],
+    preferLocalizedDescription: true,
+    description: {
+      en: 'Local Windows dashboard that compares changes in Instagram follower and following lists over time, visualizes connections in a graph and stores the history locally.',
+      pt: 'Painel local para Windows que compara mudanças de seguidores e perfis seguidos no Instagram ao longo do tempo, visualiza conexões em um grafo e guarda o histórico no computador.',
     },
   },
   'TrackLyrics-ytdlp': {

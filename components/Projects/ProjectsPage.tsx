@@ -38,6 +38,9 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
 
   const onToggleReadme = useCallback(
     (name: string, show: boolean) => {
+      if (projects.find((project) => project.name === name)?.isPrivate) {
+        return;
+      }
       if (!show) {
         setReadmeOpen((previous) => {
           const next = { ...previous };
@@ -57,7 +60,7 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
         )
         .catch(() => setReadmeOpen((previous) => ({ ...previous, [name]: { status: 'error' } })));
     },
-    [fetchReadme]
+    [fetchReadme, projects]
   );
 
   useEffect(() => {
@@ -79,7 +82,7 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
       return;
     }
     const project = projects.find(({ name }) => `project-${name}` === activeHash);
-    if (!project) {
+    if (!project || project.isPrivate) {
       return;
     }
 
@@ -170,16 +173,22 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
                       <div className={styles.projectHeading}>
                         <div className={styles.projectTopline}>
                           <ProjectLogo repoName={project.name} />
-                          <Anchor
-                            href={project.html_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.projectTitle}
-                            onClick={() => trackEvent('github_repo', { repo: project.name })}
-                          >
-                            {project.displayName ?? project.name}
-                            <IconArrowUpRight size={18} />
-                          </Anchor>
+                          {project.html_url ? (
+                            <Anchor
+                              href={project.html_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.projectTitle}
+                              onClick={() => trackEvent('github_repo', { repo: project.name })}
+                            >
+                              {project.displayName ?? project.name}
+                              <IconArrowUpRight size={18} />
+                            </Anchor>
+                          ) : (
+                            <span className={styles.projectTitle}>
+                              {project.displayName ?? project.name}
+                            </span>
+                          )}
                           <ProjectLabels labels={project.labels} lang={lang} />
                         </div>
                         {project.description && (
@@ -208,12 +217,14 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
                           </div>
                         ))}
                     </div>
-                    <ProjectReadme
-                      projectName={project.name}
-                      state={readme}
-                      lang={lang}
-                      onToggle={onToggleReadme}
-                    />
+                    {!project.isPrivate && (
+                      <ProjectReadme
+                        projectName={project.name}
+                        state={readme}
+                        lang={lang}
+                        onToggle={onToggleReadme}
+                      />
+                    )}
                   </div>
                 </article>
               </Reveal>
