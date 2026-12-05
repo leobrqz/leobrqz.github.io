@@ -50,7 +50,7 @@ export function ProjectsSection({ lang }: { lang: Lang }) {
               <div className={styles.projectCopy}>
                 <h3 className={styles.projectTitle}>
                   <ProjectLogo repoName={project.name} />
-                  {project.name === 'LyricsExtension' && project.html_url ? (
+                  {project.name === 'LyricsExtension' ? (
                     <a href={project.html_url} target="_blank" rel="noopener noreferrer">
                       {project.displayName ?? project.name}
                     </a>

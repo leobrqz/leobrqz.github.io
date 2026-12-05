@@ -18,7 +18,7 @@ export interface LanguageBreakdownItem {
 export interface EnrichedProject {
   name: string;
   displayName?: string;
-  html_url?: string;
+  html_url: string;
   description: string | null;
   updated_at: string;
   language: string | null;
@@ -27,7 +27,6 @@ export interface EnrichedProject {
   libraries: string[];
   tools: string[];
   labels: ProjectLabel[];
-  isPrivate?: boolean;
 }
 
 export type ProjectsState =
@@ -100,13 +99,23 @@ export function useProjects(lang: Lang = 'pt'): {
         })
       );
       const fallbackProjects = getFallbackProjects(lang);
-      const featuredProject = fallbackProjects.find((project) => project.name === 'OurHome');
-      const projects =
-        featuredProject && !withLangs.some((project) => project.name === featuredProject.name)
-          ? [featuredProject, ...withLangs]
+      const argosFallback = fallbackProjects.find((project) => project.name === 'argos');
+      const ourHomeFallback = fallbackProjects.find((project) => project.name === 'OurHome');
+      const projectsWithArgos =
+        argosFallback && !withLangs.some((project) => project.name === argosFallback.name)
+          ? [argosFallback, ...withLangs]
           : withLangs;
-      const localOnlyProjects = fallbackProjects.filter((project) => project.isPrivate);
-      setState({ status: 'success', projects: [...projects, ...localOnlyProjects] });
+      const argosIndex = projectsWithArgos.findIndex((project) => project.name === 'argos');
+      const ourHomeIndex = argosIndex < 0 ? 0 : argosIndex + 1;
+      const projects =
+        ourHomeFallback && !projectsWithArgos.some((project) => project.name === ourHomeFallback.name)
+          ? [
+              ...projectsWithArgos.slice(0, ourHomeIndex),
+              ourHomeFallback,
+              ...projectsWithArgos.slice(ourHomeIndex),
+            ]
+          : projectsWithArgos;
+      setState({ status: 'success', projects });
     } catch (e) {
       const message = e instanceof Error ? e.message : String(e);
       const kind = message === 'GITHUB_RATE_LIMIT' ? 'rate_limit' : 'generic';
@@ -119,9 +128,6 @@ export function useProjects(lang: Lang = 'pt'): {
   }, [load]);
 
   const fetchReadme = useCallback(async (repoName: string): Promise<string | null> => {
-    if (projects_meta[repoName]?.isPrivate) {
-      return null;
-    }
     return fetchReadmeHtml(GITHUB_USERNAME, repoName);
   }, []);
 

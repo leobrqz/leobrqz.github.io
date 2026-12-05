@@ -5,7 +5,6 @@ export interface ProjectMetaItem {
   tools: string[];
   displayName?: string;
   language?: string;
-  isPrivate?: boolean;
   labels?: ProjectLabel[];
   description?: { en: string; pt: string };
   preferLocalizedDescription?: boolean;
@@ -61,11 +60,11 @@ export const projects_meta: ProjectsMeta = {
       pt: 'Aplicativo web e Android em desenvolvimento para organizar estoque, compras, tarefas e despesas de uma casa compartilhada.',
     },
   },
-  Argos: {
+  argos: {
+    displayName: 'Argos',
     language: 'TypeScript',
     libraries: ['React', 'Express', 'SQLite'],
     tools: ['Node.js'],
-    isPrivate: true,
     labels: [{ type: 'new' }],
     preferLocalizedDescription: true,
     description: {
