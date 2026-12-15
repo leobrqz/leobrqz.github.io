@@ -92,7 +92,12 @@ export const projects_meta: ProjectsMeta = {
       'schedule-x',
     ],
     tools: ['Docker', 'Turborepo'],
-    labels: [{ type: 'update' }],
+    labels: [
+      {
+        type: 'update',
+        changelogUrl: 'https://github.com/leobrqz/JobAppliesTracker/releases/latest',
+      },
+    ],
   },
   ShScriptHub: {
     libraries: ['PySide6', 'Psutil'],

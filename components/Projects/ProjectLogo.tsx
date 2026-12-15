@@ -7,6 +7,7 @@ const PROJECT_LOGOS: Record<string, string> = {
   Windfull: '/imgs/projects/windfull.svg',
   LyricsExtension: '/imgs/projects/lyrics-please.svg',
   OpenRemoteControl: '/imgs/projects/open-remote-control.svg',
+  JobAppliesTracker: '/imgs/projects/job-applies-tracker.svg',
 };
 
 export function ProjectLogo({ repoName }: { repoName: string }) {

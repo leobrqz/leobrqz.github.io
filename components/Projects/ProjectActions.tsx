@@ -11,17 +11,21 @@ const ARGOS_REPOSITORY = 'argos';
 const HOMIE_REPOSITORY = 'Homie';
 const REMOTE_CONTROL_REPOSITORY = 'OpenRemoteControl';
 const WINDFULL_REPOSITORY = 'Windfull';
+const JOB_APPLIES_TRACKER_REPOSITORY = 'JobAppliesTracker';
 const LYRICS_INSTALL_URL = 'https://addons.mozilla.org/en-US/firefox/addon/lyrics-please/';
 const ARGOS_DOWNLOAD_URL =
   'https://github.com/leobrqz/argos/releases/latest/download/Argos-Setup-x64.exe';
 const HOMIE_RELEASES_URL = 'https://github.com/leobrqz/Homie/releases/latest';
 const REMOTE_CONTROL_RELEASES_URL = 'https://github.com/leobrqz/OpenRemoteControl/releases';
 const WINDFULL_RELEASES_URL = 'https://github.com/leobrqz/Windfull/releases/latest';
+const JOB_APPLIES_TRACKER_RELEASES_URL =
+  'https://github.com/leobrqz/JobAppliesTracker/releases/latest';
 const PROJECT_DOWNLOAD_URLS: Partial<Record<string, string>> = {
   [ARGOS_REPOSITORY]: ARGOS_DOWNLOAD_URL,
   [HOMIE_REPOSITORY]: HOMIE_RELEASES_URL,
   [REMOTE_CONTROL_REPOSITORY]: REMOTE_CONTROL_RELEASES_URL,
   [WINDFULL_REPOSITORY]: WINDFULL_RELEASES_URL,
+  [JOB_APPLIES_TRACKER_REPOSITORY]: JOB_APPLIES_TRACKER_RELEASES_URL,
 };
 
 export function ProjectActions({
@@ -81,7 +85,7 @@ export function ProjectActions({
           rel="noopener noreferrer"
         >
           <IconDownload size={18} aria-hidden="true" />
-          Download
+          {lang === 'en' ? 'Download' : 'Baixar'}
           <IconArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
