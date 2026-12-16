@@ -15,6 +15,17 @@ export type ProjectsMeta = Record<string, ProjectMetaItem>;
 const SHSCRIPTHUB_RELEASE_V3_5 = 'https://github.com/leobrqz/ShScriptHub/releases/tag/v3.5.0';
 
 export const projects_meta: ProjectsMeta = {
+  Mallard: {
+    language: 'Python',
+    libraries: ['Svelte 5'],
+    tools: ['Node.js 20+', 'Vite'],
+    labels: [{ type: 'new' }],
+    preferLocalizedDescription: true,
+    description: {
+      en: 'A self-hosted Minecraft server panel for one operator and a small group of friends.',
+      pt: 'Painel autohospedado para administrar servidores Minecraft, feito para um operador e um pequeno grupo de amigos.',
+    },
+  },
   Windfull: {
     displayName: 'WindFull',
     language: 'Dart',

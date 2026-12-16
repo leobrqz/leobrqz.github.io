@@ -7,12 +7,14 @@ import { type Lang } from '@/lib/i18n';
 import styles from './ProjectActions.module.css';
 
 const LYRICS_REPOSITORY = 'LyricsExtension';
+const MALLARD_REPOSITORY = 'Mallard';
 const ARGOS_REPOSITORY = 'argos';
 const HOMIE_REPOSITORY = 'Homie';
 const REMOTE_CONTROL_REPOSITORY = 'OpenRemoteControl';
 const WINDFULL_REPOSITORY = 'Windfull';
 const JOB_APPLIES_TRACKER_REPOSITORY = 'JobAppliesTracker';
 const LYRICS_INSTALL_URL = 'https://addons.mozilla.org/en-US/firefox/addon/lyrics-please/';
+const MALLARD_RELEASES_URL = 'https://github.com/leobrqz/Mallard/releases/latest';
 const ARGOS_DOWNLOAD_URL =
   'https://github.com/leobrqz/argos/releases/latest/download/Argos-Setup-x64.exe';
 const HOMIE_RELEASES_URL = 'https://github.com/leobrqz/Homie/releases/latest';
@@ -21,6 +23,7 @@ const WINDFULL_RELEASES_URL = 'https://github.com/leobrqz/Windfull/releases/late
 const JOB_APPLIES_TRACKER_RELEASES_URL =
   'https://github.com/leobrqz/JobAppliesTracker/releases/latest';
 const PROJECT_DOWNLOAD_URLS: Partial<Record<string, string>> = {
+  [MALLARD_REPOSITORY]: MALLARD_RELEASES_URL,
   [ARGOS_REPOSITORY]: ARGOS_DOWNLOAD_URL,
   [HOMIE_REPOSITORY]: HOMIE_RELEASES_URL,
   [REMOTE_CONTROL_REPOSITORY]: REMOTE_CONTROL_RELEASES_URL,

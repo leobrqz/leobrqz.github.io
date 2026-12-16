@@ -2,6 +2,7 @@ import Image from 'next/image';
 import styles from './ProjectLogo.module.css';
 
 const PROJECT_LOGOS: Record<string, string> = {
+  Mallard: '/imgs/projects/mallard.svg',
   argos: '/imgs/projects/argos-mark.svg',
   Homie: '/imgs/projects/homie-ic_launcher.png',
   Windfull: '/imgs/projects/windfull.svg',
