@@ -48,9 +48,6 @@ export function ResumePage({ lang }: ResumePageProps) {
       <Container className={styles.resumeContainer}>
         <Reveal>
           <header className={styles.pageIntro}>
-            <span className={styles.eyebrow}>
-              02 / {lang === 'en' ? 'RESUME' : 'CURR\u00cdCULO'}
-            </span>
             <h1>{lang === 'en' ? 'Resume' : 'Curr\u00edculo'}</h1>
             <div className={styles.introMeta}>
               <p>

@@ -18,6 +18,7 @@
   min-height: 44px;
   align-items: center;
   gap: 9px;
+  border-radius: 30px;
   padding: 10px 16px;
   border: 1px solid var(--blue);
   color: var(--surface);

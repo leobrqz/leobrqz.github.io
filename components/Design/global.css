@@ -1,31 +1,15 @@
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/barlow-condensed-semibold.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/barlow-condensed-bold.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 :root {
-  color-scheme: dark;
-  --paper: #dedbd2;
-  --muted: #b7b8b3;
-  --line: rgb(219 221 211 / 18%);
-  --blue: #82b0dc;
-  --orange: #e18044;
-  --surface: #0c0f11;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  color-scheme: light;
+  --paper: #161615;
+  --surface: #faf9f4;
+  --line: #d5d5cb;
+  --blue: #204bfa;
+  --muted: #51514b;
+  --orange: #163bcb;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
   --content-width: 1180px;
-  --header-height: 78px;
+  --header-height: 8px;
 
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 20px);
@@ -43,7 +27,7 @@ body {
   background: var(--surface);
   color: var(--paper);
   font-size: 16px;
-  font-family: 'Space Grotesk', Aptos, 'Segoe UI', sans-serif;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', Aptos, 'Segoe UI', sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }

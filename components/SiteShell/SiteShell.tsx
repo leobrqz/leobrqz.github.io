@@ -1,31 +1,69 @@
 'use client';
 
 import { useEffect } from 'react';
-import { FloatingNav } from './FloatingNav';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { IconArrowUp, IconArrowUpRight, IconWorld } from '@tabler/icons-react';
 import styles from './SiteShell.module.css';
 
-export type SiteShellProps = {
-  children: React.ReactNode;
-  lang: 'pt' | 'en';
-};
+export type SiteShellProps = { children: React.ReactNode; lang: 'pt' | 'en' };
 
 export function SiteShell({ children, lang }: SiteShellProps) {
+  const en = lang === 'en';
+  const base = en ? '/en' : '';
+  const path = usePathname() || '/';
+
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
-
+  const home = base || '/';
+  const links = [
+    [home, en ? 'Home' : 'Início'],
+    [`${base}/projects`, en ? 'Projects' : 'Projetos'],
+    [`${home}#about`, en ? 'About' : 'Sobre'],
+    [`${base}/resume`, en ? 'Resume' : 'Currículo'],
+  ];
+  const other = en ? path.slice(3) || '/' : path === '/' ? '/en' : `/en${path}`;
   return (
-    <div className={styles.shell}>
-      <div className={styles.backgroundTexture} aria-hidden="true" />
-      <FloatingNav lang={lang} />
-      <div className={styles.content}>{children}</div>
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <span>© {new Date().getFullYear()} LEONARDO BRIQUEZI</span>
-          <a className={styles.backToTop} href="#top">
-            {lang === 'en' ? 'BACK TO TOP' : 'VOLTAR AO TOPO'} <span aria-hidden="true">↑</span>
+    <div className={styles.shell} id="top">
+      <a href="#content" className={styles.skip}>
+        {en ? 'Skip to content' : 'Pular para o conteúdo'}
+      </a>
+      <header className={styles.header}>
+        <Link href={home} className={styles.logo} aria-label="Leonardo Briquezi">
+          LB<span>.</span>
+        </Link>
+        <nav className={styles.nav} aria-label={en ? 'Main' : 'Principal'}>
+          {links.map(([url, label]) => (
+            <Link key={url} href={url} aria-current={url === path ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className={styles.actions}>
+          <a
+            className={styles.language}
+            href={other}
+            onClick={(event) => {
+              event.currentTarget.href = other + location.search + location.hash;
+            }}
+            aria-label={en ? 'Mudar para português' : 'Switch to English'}
+          >
+            <IconWorld size={19} stroke={1.7} />
+            {en ? 'PT' : 'EN'}
           </a>
+          <Link className={styles.contact} href={`${base}/contact`}>
+            {en ? 'Get in touch' : 'Contato'}
+            <IconArrowUpRight size={18} />
+          </Link>
         </div>
+      </header>
+      <div id="content">{children}</div>
+      <footer className={styles.footer}>
+        <span>© {new Date().getFullYear()} Leonardo Briquezi</span>
+        <a href="#top">
+          {en ? 'Back to top' : 'Voltar ao topo'} <IconArrowUp size={16} />
+        </a>
       </footer>
     </div>
   );

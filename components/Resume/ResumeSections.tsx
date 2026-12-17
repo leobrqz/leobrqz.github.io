@@ -111,6 +111,24 @@ export function ResumeSections({ lang }: { lang: Lang }) {
           </Anchor>
         </div>
       </header>
+      <nav
+        className={styles.jump}
+        aria-label={lang === 'en' ? 'Resume sections' : 'Seções do currículo'}
+      >
+        {[
+          'summary',
+          'skills',
+          'experience',
+          'projects',
+          'languages',
+          'certifications',
+          'education',
+        ].map((id) => (
+          <a key={id} href={`#${id}`}>
+            {resumeLabel(lang, `resume.${id === 'languages' ? 'languages_spoken' : id}`)}
+          </a>
+        ))}
+      </nav>
       <Section id="summary" title={resumeLabel(lang, 'resume.summary')}>
         <p className={styles.bodyCopy}>{about.content[lang]}</p>
       </Section>

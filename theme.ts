@@ -6,10 +6,10 @@ import { createTheme } from '@mantine/core';
 export const theme = createTheme({
   primaryColor: 'blue',
   defaultRadius: 'sm',
-  fontFamily: '"Space Grotesk", Aptos, "Segoe UI", sans-serif',
+  fontFamily: '"Space Grotesk Variable", Aptos, "Segoe UI", sans-serif',
   fontFamilyMonospace: '"IBM Plex Mono", "Cascadia Mono", "SFMono-Regular", Consolas, monospace',
   headings: {
-    fontFamily: '"Barlow Condensed", "Arial Narrow", sans-serif',
+    fontFamily: '"Space Grotesk Variable", Arial, sans-serif',
     fontWeight: '700',
   },
 });
