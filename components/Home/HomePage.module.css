@@ -1,8 +1,38 @@
 .hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   align-items: center;
-  padding: clamp(48px, 4.3vw, 65px) 0 clamp(50px, 4.6vw, 70px);
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(625px, 51vw, 810px);
+  margin-top: -88px;
+  padding: 122px 0 80px;
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero::before {
+  background: url('/imgs/floripa.png') right bottom/100% auto no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(to top, black 42vw, transparent 50vw);
+}
+
+.hero::after {
+  background:
+    linear-gradient(
+      90deg,
+      #090b14 0%,
+      rgb(9, 11, 20, 0.95) 14%,
+      rgb(9, 11, 20, 0.86) 35%,
+      transparent 55%
+    ),
+    linear-gradient(to bottom, #090b1480, transparent 22%, transparent 76%, #090b14 99%);
 }
 
 .role,
@@ -12,25 +42,53 @@
 .links a,
 .card h3,
 .invite,
-.bio {
+.bio,
+.place {
   display: flex;
   align-items: center;
 }
 
-.role {
-  gap: 10px;
+.place {
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  color: #e7e2eb;
+  gap: 8px;
+  font: 13px var(--font-mono);
+  text-shadow: 0 1px 4px #050612;
+}
+
+.place svg,
+.role span,
+.sectionHead h2 span {
   color: var(--blue);
-  font: 600 clamp(12px, 1.05vw, 15px) var(--font-mono);
+}
+
+.place time {
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 1px solid #fff5;
+}
+
+.role {
+  gap: 12px;
+  color: var(--blue);
+  font: 600 clamp(12px, 1vw, 14px) var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.1em;
+}
+
+.role span {
+  font-size: 20px;
+  letter-spacing: -0.1em;
 }
 
 .intro h1 {
-  font-size: clamp(64px, 8.65vw, 119px);
-  letter-spacing: -0.067em;
-  line-height: 0.91;
-  margin: 23px 0 26px -0.05em;
-  font-weight: 700;
+  font: 700 clamp(90px, 9.4vw, 148px) Barlow, Impact, sans-serif;
+  line-height: 0.84;
+  text-transform: uppercase;
+  letter-spacing: -0.026em;
+  margin: 20px 0 26px -0.025em;
 }
 
 .intro h1 span {
@@ -38,12 +96,13 @@
 }
 
 .intro p {
-  font-size: clamp(18px, 1.5vw, 21px);
-  max-width: 23em;
+  font-size: clamp(17px, 1.35vw, 20px);
+  max-width: min(22em, 37vw);
   line-height: 1.5;
-  margin: 0 6% 32px 0;
-  color: #494945;
-  letter-spacing: -0.02em;
+  margin: 0 0 30px;
+  color: #d0cfdb;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
 }
 
 .links {
@@ -66,9 +125,9 @@
   width: auto;
   padding: 0 25px;
   gap: 18px;
-  border-radius: 40px;
+  border-radius: 7px;
   background: var(--blue);
-  color: white;
+  color: var(--surface);
   font-weight: 600;
   text-decoration: none;
   margin-right: 10px;
@@ -78,51 +137,10 @@
 .links .cta:hover,
 .invite:hover {
   background: var(--paper);
-  color: white;
-}
-
-.computer {
-  border: 0;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  width: 96%;
-  justify-self: center;
-  transform: rotate(-4deg);
-}
-
-.computer svg {
-  display: block;
-  width: 100%;
-}
-
-.computer:active {
-  scale: 0.98;
-}
-
-.eyes {
-  transform-origin: center;
-  transform-box: fill-box;
+  color: var(--surface);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .eyes {
-    animation: blink 5s infinite;
-  }
-
-  @keyframes blink {
-    0%,
-    45%,
-    49%,
-    100% {
-      transform: scaleY(1);
-    }
-
-    47% {
-      transform: scaleY(0.1);
-    }
-  }
-
   .cover,
   .links a,
   .invite {
@@ -136,7 +154,7 @@
 
 .section {
   border-top: 1px solid var(--line);
-  padding: 45px 0 64px;
+  padding: 40px 0 60px;
 }
 
 .sectionHead,
@@ -184,8 +202,9 @@
 
 .cover {
   aspect-ratio: 1.55;
+  image-rendering: pixelated;
   background: center/cover;
-  border-radius: 18px;
+  border-radius: 8px;
 }
 
 .card h3 {
@@ -248,11 +267,11 @@
 .invite {
   background: var(--blue);
   padding: 4%;
-  color: white;
+  color: var(--surface);
   font-size: clamp(26px, 6vw, 86px);
   font-weight: 700;
   letter-spacing: -0.065em;
-  border-radius: 20px;
+  border-radius: 8px;
   margin-bottom: 60px;
   text-decoration: none;
 }
@@ -281,28 +300,46 @@
 }
 
 @media (max-width: 760px) {
-  .hero,
   .grid {
     grid-template-columns: 1fr;
   }
 
   .hero {
-    padding: 46px 0 34px;
+    display: block;
+    min-height: 0;
+    margin-top: 0;
+    padding: 40px 0 clamp(270px, 70vw, 430px);
+  }
+
+  .hero::before {
+    mask-image: none;
+    background-size: auto clamp(314px, 79vw, 500px);
+    background-position: right bottom;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      to top,
+      #090b14 0,
+      transparent 12%,
+      transparent clamp(216px, 54vw, 342px),
+      #090b14 clamp(310px, 79vw, 500px)
+    );
   }
 
   .intro h1 {
-    font-size: min(18.2vw, 106px);
-    margin-block: 18px 22px;
+    font-size: clamp(68px, 18vw, 96px);
+    margin-block: 14px 20px;
   }
 
   .intro p {
+    max-width: 26em;
     margin: 0 0 21px;
   }
 
-  .computer {
-    width: min(96%, 440px);
-    justify-self: center;
-    margin-top: 28px;
+  .place {
+    bottom: 16px;
+    font-size: 12px;
   }
 
   .grid {
@@ -351,5 +388,80 @@
 
   .links {
     gap: 6px;
+  }
+}
+
+.sectionHead h2 span {
+  font: 600 0.76em var(--font-mono);
+  letter-spacing: -0.15em;
+  margin-right: 8px;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero {
+    margin-top: -88px;
+    min-height: 570px;
+    padding-top: 114px;
+  }
+
+  .hero::before {
+    background-size: 108% auto;
+    background-position: 70% bottom;
+    mask-image: linear-gradient(to top, black 46vw, transparent 54vw);
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(90deg, #090b14 5%, #090b14e6 43%, transparent 65%),
+      linear-gradient(transparent 70%, #090b14);
+  }
+
+  .intro p {
+    max-width: 43vw;
+  }
+}
+
+@media (min-width: 1620px) {
+  .hero::before {
+    background-size: 1620px auto;
+    background-position: center;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 30%,
+      black calc(50% + 620px),
+      transparent calc(50% + 810px)
+    );
+  }
+}
+
+@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+  .meteor {
+    pointer-events: none;
+    position: absolute;
+    top: 17%;
+    left: 83%;
+    width: 54px;
+    height: 2px;
+    opacity: 0;
+    background: linear-gradient(90deg, #ffebc7, transparent);
+    animation: shoot 11s 2s ease-out infinite;
+  }
+
+  @keyframes shoot {
+    0% {
+      opacity: 0;
+      transform: rotate(-28deg);
+    }
+
+    2% {
+      opacity: 1;
+    }
+
+    8%,
+    100% {
+      opacity: 0;
+      transform: rotate(-28deg) translateX(-180px);
+    }
   }
 }

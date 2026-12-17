@@ -103,7 +103,7 @@
 }
 
 .viewToggle button[aria-pressed='true'] {
-  color: white;
+  color: var(--surface);
   background: var(--blue);
 }
 

@@ -5,14 +5,13 @@ import {
   IconArrowUpRight,
   IconBrandGithub,
   IconBrandLinkedin,
-  IconCode,
   IconMail,
 } from '@tabler/icons-react';
 import { contact } from '@/data/contact';
 import { projects_meta } from '@/data/projects_meta';
 import type { Lang } from '@/lib/i18n';
-import { Computer } from './Computer';
 import { ExperienceSection } from './ExperienceSection';
+import { LocalTime } from './LocalTime';
 import { SkillsSection } from './SkillsSection';
 import styles from './HomePage.module.css';
 
@@ -26,18 +25,18 @@ export function HomePage({ lang }: HomePageProps) {
       <section className={styles.hero}>
         <div className={styles.intro}>
           <div className={styles.role}>
-            <IconCode size={23} stroke={2.3} />
+            <span aria-hidden="true">&gt;_</span>
             {en ? 'Full Stack Developer' : 'Desenvolvedor Full Stack'}
           </div>
           <h1>
             Leonardo
             <br />
-            Briquezi<span>.</span>
+            <span>Briquezi</span>
           </h1>
           <p>
             {en
-              ? 'I build web applications, APIs and AI automations from Florianópolis, Brazil.'
-              : 'Crio aplicações web, APIs e automações com IA em Florianópolis, Brasil.'}
+              ? 'I specialize in backend development and build APIs, web apps and AI automations.'
+              : 'Meu foco é o backend. Crio APIs, aplicações web e automações com IA.'}
           </p>
           <div className={styles.links}>
             <a href="#projects" className={styles.cta}>
@@ -55,11 +54,14 @@ export function HomePage({ lang }: HomePageProps) {
             </a>
           </div>
         </div>
-        <Computer lang={lang} />
+        <LocalTime />
       </section>
       <section className={styles.section} id="projects">
         <div className={styles.sectionHead}>
-          <h2>{en ? 'Selected projects' : 'Projetos em destaque'}</h2>
+          <h2>
+            <span aria-hidden="true">{'// '}</span>
+            {en ? 'Selected projects' : 'Projetos em destaque'}
+          </h2>
           <Link href={`${base}/projects`}>
             {en ? 'All projects' : 'Ver todos'} <IconArrowRight size={19} />
           </Link>
@@ -71,7 +73,7 @@ export function HomePage({ lang }: HomePageProps) {
               <Link key={name} className={styles.card} href={`${base}/projects#project-${name}`}>
                 <div
                   className={styles.cover}
-                  style={{ backgroundImage: `url(/imgs/projects/${name}-cover.svg)` }}
+                  style={{ backgroundImage: `url(/imgs/projects/${name}-night.png)` }}
                 />
                 <h3>
                   {project.displayName || name}

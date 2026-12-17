@@ -19,8 +19,8 @@
 }
 
 .header {
-  height: 98px;
-  border-bottom: 1px solid var(--line);
+  height: 88px;
+  z-index: 2;
   position: relative;
 }
 
@@ -34,15 +34,11 @@
 }
 
 .header .logo {
-  font:
-    bold italic 40px/1 Arial,
-    sans-serif;
-  letter-spacing: -0.105em;
-  gap: 1px;
-  transform: skew(-3deg);
+  font: 600 21px var(--font-mono);
+  letter-spacing: -0.075em;
+  gap: 12px;
 }
 
-.logo span,
 .header a:hover,
 .nav a[aria-current],
 .footer a:hover {
@@ -81,8 +77,9 @@
 }
 
 .contact {
-  border: 1.5px solid;
-  border-radius: 50px;
+  border: 1px solid #ffffff54;
+  background: #11132199;
+  border-radius: 7px;
   padding: 0 21px;
 }
 
@@ -118,15 +115,15 @@
   }
 
   .actions {
-    gap: 16px;
+    gap: 10px;
   }
 
   .header .logo {
-    font-size: 34px;
+    font-size: 17px;
   }
 
   .contact {
-    padding: 0 14px;
+    padding: 0 10px;
   }
 }
 
@@ -140,4 +137,24 @@
 
 .skip:focus {
   top: 10px;
+}
+
+@media (max-width: 380px) {
+  .header .logo {
+    font-size: 15px;
+    gap: 6px;
+  }
+
+  .logo img {
+    width: 26px;
+    height: auto;
+  }
+
+  .actions {
+    font-size: 13px;
+  }
+
+  .header .language {
+    gap: 4px;
+  }
 }

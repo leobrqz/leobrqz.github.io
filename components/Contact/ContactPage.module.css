@@ -230,8 +230,12 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
+}
 
-  .contactIntro button {
-    max-width: 280px;
-  }
+.bay {
+  aspect-ratio: 1.25;
+  background: url('/imgs/floripa.png') right center/cover;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  mask-image: linear-gradient(to top, transparent, black 15%, black 80%, transparent);
 }

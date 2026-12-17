@@ -31,7 +31,8 @@ export function SiteShell({ children, lang }: SiteShellProps) {
       </a>
       <header className={styles.header}>
         <Link href={home} className={styles.logo} aria-label="Leonardo Briquezi">
-          LB<span>.</span>
+          <img src="/imgs/gato.svg" width="36" height="32" alt="" />
+          leobrqz
         </Link>
         <nav className={styles.nav} aria-label={en ? 'Main' : 'Principal'}>
           {links.map(([url, label]) => (

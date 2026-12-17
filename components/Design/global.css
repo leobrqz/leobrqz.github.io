@@ -1,11 +1,18 @@
+@font-face {
+  font-family: Barlow;
+  src: url('/fonts/barlow-condensed-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light;
-  --paper: #161615;
-  --surface: #faf9f4;
-  --line: #d5d5cb;
-  --blue: #204bfa;
-  --muted: #51514b;
-  --orange: #163bcb;
+  color-scheme: dark;
+  --paper: #faf5ee;
+  --surface: #090b14;
+  --line: #2c2c3b;
+  --blue: #ff986f;
+  --muted: #bcbaca;
+  --orange: #ffc698;
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
   --content-width: 1180px;
@@ -34,6 +41,7 @@ body {
 
 body {
   min-width: 320px;
+  overflow-x: clip;
 }
 
 button,
@@ -46,7 +54,7 @@ a {
 }
 
 ::selection {
-  background: rgb(103 155 205 / 40%);
+  background: rgb(198 77 50 / 40%);
   color: var(--paper);
 }
 

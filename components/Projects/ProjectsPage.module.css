@@ -300,14 +300,14 @@
 }
 
 .readmeWrapper :global(.markdown-body table tr:nth-child(2n)) {
-  background-color: #eeeee7 !important;
+  background-color: #202335 !important;
 }
 
 .readmeWrapper :global(pre),
 .readmeWrapper :global(code) {
   max-width: 100%;
   overflow: auto;
-  background: #eaeae2 !important;
+  background: #191b29 !important;
 }
 
 .readmeMessage {

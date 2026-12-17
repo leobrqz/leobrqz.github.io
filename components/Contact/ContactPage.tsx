@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { IconArrowUpRight, IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react';
 import { Anchor, Box, Container } from '@mantine/core';
 import { Reveal } from '@/components/Design/Reveal';
-import { Computer } from '@/components/Home/Computer';
 import { contact } from '@/data';
 import { trackEvent } from '@/lib/analytics';
 import { t, type Lang } from '@/lib/i18n';
@@ -54,7 +53,7 @@ export function ContactPage({ lang }: ContactPageProps) {
                 <IconArrowUpRight size={21} />
               </Anchor>
             </div>
-            <Computer lang={lang} />
+            <div className={styles.bay} aria-hidden="true" />
           </header>
         </Reveal>
         <div className={styles.contactRule}>
