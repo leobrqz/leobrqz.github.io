@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { contact } from '@/data/contact';
 import type { Lang } from '@/lib/i18n';
-import { Pond } from './Pond';
 import { ProjectIndex } from './ProjectIndex';
+import { SkillsSection } from './SkillsSection';
 import styles from './HomePage.module.css';
 
 export type HomePageProps = { lang: Lang };
@@ -22,8 +22,8 @@ export function HomePage({ lang }: HomePageProps) {
           </div>
           <p>
             {en
-              ? 'I work mostly on the backend. At InfityWorks I built services that transcribe audio and connect WhatsApp to calendars. After hours, I write software for a slightly smaller audience. Sometimes just me.'
-              : 'Trabalho principalmente com backend. Na InfityWorks, criei serviços para transcrever áudios e integrar o WhatsApp a calendários. Fora do expediente, faço software pra um público um pouco menor. Às vezes, só eu.'}
+              ? 'I focus on backend development, building APIs, automations and AI integrations. After hours, I write software for a slightly smaller audience. Sometimes just me.'
+              : 'Meu foco é backend. Desenvolvo APIs, automações e integrações com IA. Fora do expediente, faço software pra um público um pouco menor. Às vezes, só eu.'}
           </p>
           <div className={styles.socials}>
             <a href={`https://github.com/${contact.github}`}>
@@ -35,11 +35,11 @@ export function HomePage({ lang }: HomePageProps) {
             <a href={`mailto:${contact.email}`}>
               Email <IconArrowUpRight />
             </a>
-            <Pond lang={lang} />
           </div>
         </header>
         <ProjectIndex lang={lang} />
       </div>
+      <SkillsSection lang={lang} />
       <section className={styles.about} id="about">
         <div>
           <h2>{en ? 'Experience' : 'Experiência'}</h2>

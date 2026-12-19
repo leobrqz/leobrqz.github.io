@@ -1,0 +1,236 @@
+.trigger,
+.terminal button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.trigger {
+  font-size: 15px;
+  gap: 5px;
+}
+
+.trigger svg,
+.trigger:hover,
+.terminal strong,
+.prompt label,
+.terminal button:hover,
+.terminal a:hover,
+.terminal pre {
+  color: var(--blue);
+}
+
+.terminal {
+  margin: 0;
+  padding: 0;
+  border: none;
+  inset: 0;
+  position: fixed;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: var(--surface);
+  color: var(--paper);
+  font: 14px/1.6 var(--font-mono);
+  overflow: hidden;
+  --pad: max(5vw, 50vw - 470px);
+}
+
+.terminal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+:global(body):has(.terminal[open]) {
+  overflow: hidden;
+}
+
+.terminal span,
+.hints,
+.terminal kbd {
+  color: var(--muted);
+}
+
+.bar,
+.bar strong,
+.banner,
+.prompt,
+.hints {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bar {
+  padding: 10px 4vw;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar kbd {
+  font: 12px var(--font-mono);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+}
+
+.log {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--pad) 22px;
+  overflow-wrap: anywhere;
+}
+
+.entry {
+  padding-top: 28px;
+}
+
+.echo {
+  padding-bottom: 12px;
+}
+
+.banner {
+  justify-content: space-between;
+  margin: 18px 0 32px;
+  flex-wrap: wrap;
+}
+
+.terminal pre {
+  margin: 0;
+  font: clamp(10px, 2.8vw, 19px) / 1 var(--font-mono);
+  letter-spacing: 0;
+}
+
+.table {
+  border-top: 1px solid var(--line);
+}
+
+.table button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(12ch, 1fr) 2fr auto;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 12px;
+}
+
+.table button:is(:hover, :focus-visible) {
+  background: var(--blue);
+}
+
+.table button:is(:hover, :focus-visible) > * {
+  color: var(--surface);
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.detail img {
+  width: 42%;
+  border: 1px solid var(--line);
+}
+
+.form {
+  padding: 16px var(--pad) max(4px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.prompt {
+  border: 1px solid var(--line);
+  padding: 3px 14px;
+}
+
+.prompt:focus-within {
+  border-color: var(--blue);
+}
+
+.prompt input {
+  font: 16px var(--font-mono);
+  background: transparent;
+  border: none;
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  color: var(--paper);
+  caret-color: var(--blue);
+}
+
+.hints {
+  gap: 22px;
+  font-size: 12px;
+}
+
+.hints span {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .trigger {
+    font-size: 13px;
+  }
+
+  .terminal {
+    font-size: 13px;
+  }
+
+  .hints span,
+  .bar kbd {
+    display: none;
+  }
+
+  .banner,
+  .detail {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail img {
+    width: 100%;
+  }
+
+  .table button {
+    padding: 6px 2px;
+    grid-template-columns: 11ch 1fr auto;
+  }
+
+  .entry {
+    padding-top: 14px;
+  }
+
+  .banner {
+    margin: 10px 0 20px;
+  }
+
+  .bar {
+    padding-block: 4px;
+  }
+
+  .form {
+    padding-top: 10px;
+  }
+}
+
+.table[data-projects] button {
+  grid-template-columns: 1fr 12ch auto;
+}
+
+@media (max-width: 490px) {
+  .table[data-projects] button {
+    grid-template-columns: 1fr auto;
+  }
+
+  .table[data-projects] button span:first-of-type {
+    display: none;
+  }
+}

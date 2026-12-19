@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { IconArrowUp, IconArrowUpRight, IconWorld } from '@tabler/icons-react';
+import { Terminal } from '@/components/Terminal/Terminal';
 import styles from './SiteShell.module.css';
 
 export type SiteShellProps = { children: React.ReactNode; lang: 'pt' | 'en' };
@@ -20,6 +21,7 @@ export function SiteShell({ children, lang }: SiteShellProps) {
   const links = [
     [home, en ? 'Home' : 'Início'],
     [`${base}/projects`, en ? 'Projects' : 'Projetos'],
+    [`${home}#skills`, en ? 'Skills' : 'Habilidades'],
     [`${home}#about`, en ? 'Experience' : 'Experi\u00eancia'],
     [`${base}/resume`, en ? 'Resume' : 'Currículo'],
   ];
@@ -42,6 +44,7 @@ export function SiteShell({ children, lang }: SiteShellProps) {
           ))}
         </nav>
         <div className={styles.actions}>
+          <Terminal lang={lang} />
           <a
             className={styles.language}
             href={other}

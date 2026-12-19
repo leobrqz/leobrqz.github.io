@@ -7,7 +7,9 @@
 .footer,
 .nav,
 .actions,
-.header a,
+.header > a,
+.nav a,
+.actions > a,
 .footer a {
   display: flex;
   align-items: center;
@@ -16,7 +18,7 @@
 .header,
 .footer {
   justify-content: space-between;
-  gap: 32px;
+  gap: 22px;
   border-bottom: 1px solid var(--line);
   min-height: 94px;
 }
@@ -28,7 +30,9 @@
   color: var(--muted);
 }
 
-.header a,
+.header > a,
+.nav a,
+.actions > a,
 .footer a {
   min-height: 44px;
   color: inherit;
@@ -45,14 +49,16 @@
 
 .nav,
 .actions {
-  gap: 30px;
+  gap: clamp(16px, 2vw, 30px);
 }
 
 .nav {
   margin-left: auto;
 }
 
-.header a:hover,
+.header > a:hover,
+.nav a:hover,
+.actions > a:hover,
 .nav a[aria-current],
 .footer a:hover {
   color: var(--blue);
@@ -75,7 +81,7 @@
   top: 10px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1080px) {
   .shell {
     width: 90%;
   }
@@ -94,7 +100,7 @@
   }
 
   .nav a,
-  .actions a {
+  .actions > a {
     font-size: 14px;
   }
 
@@ -109,17 +115,25 @@
   }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 490px) {
+  .actions {
+    gap: 9px;
+  }
+
   .header .logo {
-    font-size: 14px;
-    gap: 6px;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .nav {
+    gap: 4px;
   }
 
   .nav a {
-    font-size: 13px;
+    font-size: clamp(11px, 3.2vw, 14px);
   }
 
-  .actions {
-    gap: 9px;
+  .actions > a {
+    font-size: 13px;
   }
 }

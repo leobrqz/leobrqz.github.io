@@ -1,13 +1,24 @@
+.section {
+  border-top: 1px solid var(--line);
+  padding: 54px 0 72px;
+}
+
+.section h2 {
+  font: 500 clamp(32px, 3vw, 44px) / 1.1 var(--font-display);
+  letter-spacing: -0.055em;
+  margin: 0 0 36px;
+}
+
 .skillsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
-  gap: 32px;
+  gap: 42px 30px;
 }
 
 .skillGroupTitle {
   margin: 0 0 16px;
-  font-size: 21px;
-  letter-spacing: -0.04em;
+  color: var(--blue);
+  font: 400 13px var(--font-mono);
 }
 
 .skillNames {
@@ -24,9 +35,22 @@
   border-radius: 5px;
   padding: 6px 13px;
   font-size: 14px;
+  color: var(--paper);
 }
 
 .skill img {
   filter: brightness(0) invert(1);
   object-fit: contain;
+}
+
+@media (max-width: 850px) {
+  .section {
+    margin: auto;
+    max-width: 580px;
+    padding: 38px 0 50px;
+  }
+
+  .skillsGrid {
+    gap: 28px;
+  }
 }
