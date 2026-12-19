@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { contact } from '@/data/contact';
 import type { Lang } from '@/lib/i18n';
+import { Pond } from './Pond';
 import { ProjectIndex } from './ProjectIndex';
 import styles from './HomePage.module.css';
 
@@ -34,6 +35,7 @@ export function HomePage({ lang }: HomePageProps) {
             <a href={`mailto:${contact.email}`}>
               Email <IconArrowUpRight />
             </a>
+            <Pond lang={lang} />
           </div>
         </header>
         <ProjectIndex lang={lang} />

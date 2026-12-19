@@ -1,8 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconPlus } from '@tabler/icons-react';
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconArrowUpRight,
+  IconMaximize,
+  IconPlus,
+  IconX,
+} from '@tabler/icons-react';
 import { projects_meta } from '@/data/projects_meta';
 import type { Lang } from '@/lib/i18n';
 import styles from './HomePage.module.css';
@@ -42,9 +49,19 @@ function title(repo: string) {
 }
 export function ProjectIndex({ lang }: { lang: Lang }) {
   const en = lang === 'en';
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [screen, setScreen] = useState(true);
   const [index, setIndex] = useState(0);
   const item = selection[index];
   const path = `${en ? '/en' : ''}/projects`;
+  const project = title(item.repo);
+  const source = `/imgs/projects/${item.repo}-screen.png`;
+  const description =
+    index === 3
+      ? en
+        ? 'Homie website with an illustrative activity feed'
+        : 'Site do Homie com uma demonstração do histórico'
+      : project + (en ? ' interface' : ' — interface');
   return (
     <>
       <section className={styles.index} aria-labelledby="selection">
@@ -90,32 +107,72 @@ export function ProjectIndex({ lang }: { lang: Lang }) {
         ))}
       </section>
       <div id="cover" className={styles.feature} aria-live="polite" aria-atomic="true">
-        <Link
-          href={`${path}#project-${item.repo}`}
-          className={styles.art}
-          style={{ backgroundColor: item.color }}
-          aria-label={(en ? 'Open project ' : 'Abrir projeto ') + title(item.repo)}
-        >
+        <div className={styles.art} style={{ backgroundColor: item.color }}>
           <div className={styles.edition}>
             <IconPlus size={18} /> LB–00{index + 1}
             <i />
             <IconPlus size={18} />
           </div>
-          <img
-            style={{ scale: index === 3 ? 0.81 : index === 2 ? 0.92 : 1 }}
-            key={item.repo}
-            src={`/imgs/projects/${item.repo}-print.png`}
-            width="840"
-            height="840"
-            alt=""
-          />
+          {screen ? (
+            <button
+              type="button"
+              className={styles.screen}
+              onClick={() => dialog.current?.showModal()}
+              aria-label={(en ? 'Enlarge ' : 'Ampliar ') + description}
+            >
+              <img src={source} alt={description} />
+            </button>
+          ) : (
+            <img
+              className={styles.print}
+              style={{ scale: index === 3 ? 0.81 : index === 2 ? 0.92 : 1 }}
+              src={`/imgs/projects/${item.repo}-print.png`}
+              width="840"
+              height="840"
+              alt=""
+            />
+          )}
           <div className={styles.title}>
-            <strong style={{ fontSize: index === 1 ? '12cqw' : '17cqw' }}>
-              {title(item.repo)}
-            </strong>
-            <IconArrowUpRight stroke={1.6} />
+            <strong style={{ fontSize: index === 1 ? '12cqw' : '17cqw' }}>{project}</strong>
+            {screen ? (
+              <button
+                type="button"
+                aria-label={en ? 'Enlarge screenshot' : 'Ampliar captura'}
+                onClick={() => dialog.current?.showModal()}
+              >
+                <IconMaximize stroke={1.5} />
+              </button>
+            ) : (
+              <Link href={`${path}#project-${item.repo}`} aria-label={project}>
+                <IconArrowUpRight stroke={1.6} />
+              </Link>
+            )}
           </div>
-        </Link>
+        </div>
+        <div className={styles.modes}>
+          <button type="button" aria-pressed={screen} onClick={() => setScreen(true)}>
+            {index === 3 ? (en ? 'Demo' : 'Demonstração') : 'Interface'}
+          </button>
+          <button type="button" aria-pressed={!screen} onClick={() => setScreen(false)}>
+            {en ? 'Cover art' : 'Capa'}
+          </button>
+          <span>{item.stack}</span>
+        </div>
+        <dialog className={styles.zoom} ref={dialog} aria-label={description}>
+          <div>
+            <span>{description}</span>
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              aria-label={en ? 'Close' : 'Fechar'}
+            >
+              <IconX />
+            </button>
+          </div>
+          <a href={source} target="_blank" rel="noreferrer">
+            <img src={source} alt={description} />
+          </a>
+        </dialog>
         <div className={styles.note}>
           <p>{item[lang]}</p>
           <Link href={`${path}#project-${item.repo}`}>
