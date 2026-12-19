@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "document.documentElement.lang = location.pathname.startsWith('/en') ? 'en' : 'pt';",
           }}
         />
-        <link rel="icon" type="image/svg+xml" href="/imgs/gato.svg" />
+        <link rel="icon" type="image/svg+xml" href="/imgs/lb.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width" />

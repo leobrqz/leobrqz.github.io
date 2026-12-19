@@ -233,9 +233,7 @@
 }
 
 .bay {
-  aspect-ratio: 1.25;
-  background: url('/imgs/floripa.png') right center/cover;
-  image-rendering: pixelated;
-  border-radius: 8px;
-  mask-image: linear-gradient(to top, transparent, black 15%, black 80%, transparent);
+  aspect-ratio: 1.3;
+  background: #e1ff4f url('/imgs/projects/Mallard-print.png') center/cover;
+  background-blend-mode: multiply;
 }

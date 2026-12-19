@@ -1,18 +1,8 @@
 import Link from 'next/link';
-import {
-  IconArrowDown,
-  IconArrowRight,
-  IconArrowUpRight,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconMail,
-} from '@tabler/icons-react';
+import { IconArrowUpRight } from '@tabler/icons-react';
 import { contact } from '@/data/contact';
-import { projects_meta } from '@/data/projects_meta';
 import type { Lang } from '@/lib/i18n';
-import { ExperienceSection } from './ExperienceSection';
-import { LocalTime } from './LocalTime';
-import { SkillsSection } from './SkillsSection';
+import { ProjectIndex } from './ProjectIndex';
 import styles from './HomePage.module.css';
 
 export type HomePageProps = { lang: Lang };
@@ -22,100 +12,73 @@ export function HomePage({ lang }: HomePageProps) {
   const base = en ? '/en' : '';
   return (
     <main>
-      <section className={styles.hero}>
-        <div className={styles.intro}>
+      <div className={styles.spread}>
+        <header className={styles.profile}>
+          <h1>Leonardo Briquezi</h1>
           <div className={styles.role}>
-            <span aria-hidden="true">&gt;_</span>
-            {en ? 'Full Stack Developer' : 'Desenvolvedor Full Stack'}
+            {en ? 'Full stack developer' : 'Desenvolvedor full stack'} <span>/</span> Florianópolis,
+            BR
           </div>
-          <h1>
-            Leonardo
-            <br />
-            <span>Briquezi</span>
-          </h1>
           <p>
             {en
-              ? 'I specialize in backend development and build APIs, web apps and AI automations.'
-              : 'Meu foco é o backend. Crio APIs, aplicações web e automações com IA.'}
+              ? 'I work mostly on the backend. At InfityWorks I built services that transcribe audio and connect WhatsApp to calendars. After hours, I write software for a slightly smaller audience. Sometimes just me.'
+              : 'Trabalho principalmente com backend. Na InfityWorks, criei serviços para transcrever áudios e integrar o WhatsApp a calendários. Fora do expediente, faço software pra um público um pouco menor. Às vezes, só eu.'}
           </p>
-          <div className={styles.links}>
-            <a href="#projects" className={styles.cta}>
-              {en ? 'View projects' : 'Ver projetos'}
-              <IconArrowDown size={19} />
+          <div className={styles.socials}>
+            <a href={`https://github.com/${contact.github}`}>
+              GitHub <IconArrowUpRight />
             </a>
-            <a href={`https://github.com/${contact.github}`} aria-label="GitHub">
-              <IconBrandGithub />
+            <a href={`https://linkedin.com/in/${contact.linkedin}`}>
+              LinkedIn <IconArrowUpRight />
             </a>
-            <a href={`https://linkedin.com/in/${contact.linkedin}`} aria-label="LinkedIn">
-              <IconBrandLinkedin />
-            </a>
-            <a href={`mailto:${contact.email}`} aria-label="Email">
-              <IconMail />
+            <a href={`mailto:${contact.email}`}>
+              Email <IconArrowUpRight />
             </a>
           </div>
-        </div>
-        <LocalTime />
-      </section>
-      <section className={styles.section} id="projects">
-        <div className={styles.sectionHead}>
-          <h2>
-            <span aria-hidden="true">{'// '}</span>
-            {en ? 'Selected projects' : 'Projetos em destaque'}
-          </h2>
-          <Link href={`${base}/projects`}>
-            {en ? 'All projects' : 'Ver todos'} <IconArrowRight size={19} />
-          </Link>
-        </div>
-        <div className={styles.grid}>
-          {['Mallard', 'Windfull', 'LyricsExtension'].map((name) => {
-            const project = projects_meta[name];
-            return (
-              <Link key={name} className={styles.card} href={`${base}/projects#project-${name}`}>
-                <div
-                  className={styles.cover}
-                  style={{ backgroundImage: `url(/imgs/projects/${name}-night.png)` }}
-                />
-                <h3>
-                  {project.displayName || name}
-                  <IconArrowUpRight />
-                </h3>
-                <p>{project.description?.[lang]}</p>
-                <small>
-                  {project.language} /{' '}
-                  {name === 'LyricsExtension' ? 'Firefox' : project.libraries[0]}
-                </small>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-      <section className={styles.section} id="about">
-        <div className={styles.sectionHead}>
-          <h2>{en ? 'About me' : 'Sobre mim'}</h2>
+        </header>
+        <ProjectIndex lang={lang} />
+      </div>
+      <section className={styles.about} id="about">
+        <div>
+          <h2>{en ? 'Experience' : 'Experiência'}</h2>
           <Link href={`${base}/resume`}>
-            {en ? 'Resume' : 'Currículo'} <IconArrowRight size={19} />
+            {en ? 'Full résumé' : 'Currículo completo'} <IconArrowUpRight />
           </Link>
         </div>
-        <div className={styles.bio}>
-          <img
-            src="/imgs/profile.jpg"
-            alt="Leonardo Briquezi"
-            width="156"
-            height="156"
-            loading="lazy"
-          />
-          <p>
-            {en
-              ? 'I study Computer Science and work across the stack, with a focus on backend development. I’ve built microservices for audio transcription, connected messaging apps to calendars and spent a weekend building a home services platform with a team in Florianópolis.'
-              : 'Estudo Ciência da Computação e trabalho com desenvolvimento full stack, com foco no backend. Já criei microsserviços de transcrição de áudio, integrei aplicativos de mensagens a calendários e passei um fim de semana construindo uma plataforma de serviços residenciais em equipe em Florianópolis.'}
-          </p>
+        <div>
+          <article>
+            <h3>InfityWorks</h3>
+            <small>Full Stack & AI Engineer</small>
+            <p>
+              {en
+                ? 'I worked on a workflow automation platform and self-hosted audio transcription with WhisperX. Changes to the architecture cut response times by up to 86% for critical operations.'
+                : 'Desenvolvi uma plataforma de automação de fluxos de trabalho e um serviço de transcrição com WhisperX em infraestrutura própria. Com mudanças na arquitetura, reduzi em até 86% o tempo de resposta de operações críticas.'}
+            </p>
+          </article>
+          <article>
+            <h3>Techstars Startup Weekend</h3>
+            <small>{en ? '2nd place · May 2026' : '2º lugar · Maio de 2026'}</small>
+            <p>
+              {en
+                ? 'In Florianópolis, I led development on a platform for hiring local home service professionals. Our team had 56 hours to validate the idea and get it working.'
+                : 'Em Florianópolis, liderei o desenvolvimento de uma plataforma para contratar profissionais de serviços residenciais. Nosso time teve 56 horas para validar a ideia e colocar o produto de pé.'}
+            </p>
+          </article>
         </div>
       </section>
-      <ExperienceSection lang={lang} />
-      <SkillsSection lang={lang} />
-      <Link className={styles.invite} href={`${base}/contact`}>
-        {en ? 'Let’s talk' : 'Vamos conversar'} <IconArrowUpRight size="1em" />
-      </Link>
+      <section className={styles.about}>
+        <div>
+          <h2>{en ? 'Off the clock' : 'Fora do teclado'}</h2>
+          <Link href={`${base}/contact`}>
+            {en ? 'Get in touch' : 'Entrar em contato'} <IconArrowUpRight />
+          </Link>
+        </div>
+        <p>
+          {en
+            ? 'I study Computer Science. I also garden, cook and go hiking. What’s playing in the kitchen depends on the day. Sometimes Adriana Calcanhotto, sometimes $uicideboy$.'
+            : 'Estudo Ciência da Computação, cuido de plantas, cozinho e faço trilha. A trilha sonora da cozinha depende do dia. Às vezes é Adriana Calcanhotto, às vezes é $uicideboy$.'}
+        </p>
+      </section>
     </main>
   );
 }

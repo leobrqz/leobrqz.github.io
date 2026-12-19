@@ -20,7 +20,7 @@ export function SiteShell({ children, lang }: SiteShellProps) {
   const links = [
     [home, en ? 'Home' : 'Início'],
     [`${base}/projects`, en ? 'Projects' : 'Projetos'],
-    [`${home}#about`, en ? 'About' : 'Sobre'],
+    [`${home}#about`, en ? 'Experience' : 'Experi\u00eancia'],
     [`${base}/resume`, en ? 'Resume' : 'Currículo'],
   ];
   const other = en ? path.slice(3) || '/' : path === '/' ? '/en' : `/en${path}`;
@@ -31,7 +31,7 @@ export function SiteShell({ children, lang }: SiteShellProps) {
       </a>
       <header className={styles.header}>
         <Link href={home} className={styles.logo} aria-label="Leonardo Briquezi">
-          <img src="/imgs/gato.svg" width="36" height="32" alt="" />
+          <img src="/imgs/lb.svg" width="42" height="28" alt="" />
           leobrqz
         </Link>
         <nav className={styles.nav} aria-label={en ? 'Main' : 'Principal'}>
