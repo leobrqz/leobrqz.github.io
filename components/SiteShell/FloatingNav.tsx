@@ -88,6 +88,9 @@ export function FloatingNav({ lang }: FloatingNavProps) {
           </Link>
         );
       })}
+      <a className={styles.link} href="/GitIdle/" onClick={() => setMenuOpen(false)}>
+        GitIdle <span aria-hidden="true">↗</span>
+      </a>
     </>
   );
 
