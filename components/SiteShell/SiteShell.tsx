@@ -21,8 +21,6 @@ export function SiteShell({ children, lang }: SiteShellProps) {
   const links = [
     [home, en ? 'Home' : 'Início'],
     [`${base}/projects`, en ? 'Projects' : 'Projetos'],
-    [`${home}#skills`, en ? 'Skills' : 'Habilidades'],
-    [`${home}#about`, en ? 'Experience' : 'Experi\u00eancia'],
     [`${base}/resume`, en ? 'Resume' : 'Currículo'],
   ];
   const other = en ? path.slice(3) || '/' : path === '/' ? '/en' : `/en${path}`;

@@ -23,6 +23,13 @@
 .prompt label,
 .terminal button:hover,
 .terminal a:hover,
+.wordmark {
+  color: var(--blue);
+  font: 700 clamp(46px, 8vw, 100px) / 0.9 var(--font-display);
+  letter-spacing: -0.09em;
+  white-space: nowrap;
+}
+
 .terminal pre {
   color: var(--blue);
 }

@@ -39,15 +39,6 @@ const aliases = new Map(
   })
 );
 const commands = ['help', 'project', ...menu.map(([name]) => name)];
-const art = [
-  '█     █████ █████ ████  ████  █████ █████',
-  '█     █     █   █ █   █ █   █ █   █    █ ',
-  '█     ████  █   █ ████  ████  █   █   █  ',
-  '█     █     █   █ █   █ █  █  █  ██  █   ',
-  '█████ █████ █████ ████  █   █ █████ █████',
-  '                                  ▀      ',
-].join('\n');
-
 type Props = { lang: Lang };
 type OutputProps = Props & { line: string; run: (line: string) => void; close: () => void };
 
@@ -71,7 +62,9 @@ function Output({ lang, line, run, close }: OutputProps) {
     return (
       <>
         <div className={s.banner}>
-          <pre aria-hidden="true">{art}</pre>
+          <div className={s.wordmark} aria-hidden="true">
+            LEOBRQZ
+          </div>
           <div>
             {contact.name}
             <br />
