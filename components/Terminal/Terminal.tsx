@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { IconCornerDownLeft, IconTerminal2, IconX } from '@tabler/icons-react';
 import { CV_PDF_URL } from '@/config/site';
@@ -9,6 +9,7 @@ import { experience } from '@/data/experience';
 import { getFallbackProjects } from '@/data/project_fallback';
 import { skills } from '@/data/skills';
 import { t, type Lang } from '@/lib/i18n';
+import { MatrixScene } from './MatrixScene';
 import s from './Terminal.module.css';
 
 const menu = [
@@ -40,14 +41,24 @@ const aliases = new Map(
 );
 const commands = ['help', 'project', ...menu.map(([name]) => name)];
 type Props = { lang: Lang };
-type OutputProps = Props & { line: string; run: (line: string) => void; close: () => void };
+type OutputProps = Props & {
+  line: string;
+  run: (line: string) => void;
+  close: () => void;
+  preview: (line: string) => void;
+};
 
-function Output({ lang, line, run, close }: OutputProps) {
-  const en = lang === 'en';
-  const base = en ? '/en' : '';
+function parse(line: string) {
   const [word, ...args] = line.toLowerCase().split(/\s+/);
   const cmd = aliases.get(word) ?? word;
   const query = args.join(' ');
+  return { cmd, query };
+}
+
+function Output({ lang, line, run, close, preview }: OutputProps) {
+  const en = lang === 'en';
+  const base = en ? '/en' : '';
+  const { cmd, query } = parse(line);
   const open = (path: string, label: string) => (
     <Link href={base + path} onClick={close}>
       {label} ↗
@@ -97,6 +108,10 @@ function Output({ lang, line, run, close }: OutputProps) {
               <button
                 key={project.name}
                 type="button"
+                onPointerEnter={() => preview(`project ${project.name}`)}
+                onFocus={() => preview(`project ${project.name}`)}
+                onPointerLeave={() => preview('')}
+                onBlur={() => preview('')}
                 onClick={() => run(`project ${project.name}`)}
               >
                 <strong>
@@ -229,13 +244,36 @@ export function Terminal({ lang }: Props) {
   const draft = useRef('');
   const [lines, setLines] = useState<string[]>([]);
   const close = () => modal.current?.close();
+  const [active, setActive] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [preview, setPreview] = useState('');
+  const scene = parse(preview || lines.at(-1) || 'clear');
+  const previous = parse(lines.at(-2) || '');
+  if (scene.cmd === 'skills' && ['project', 'projects'].includes(previous.cmd)) {
+    scene.query = previous.query;
+  }
+  function showTerminal() {
+    modal.current?.showModal();
+    setActive(true);
+    setLines((prev) => (prev.length ? prev : ['help']));
+    if (window.matchMedia('(pointer:fine)').matches) {
+      field.current?.focus({ preventScroll: true });
+    }
+  }
+  useEffect(() => {
+    if (location.hash === '#terminal') {
+      showTerminal();
+    }
+  }, []);
   useLayoutEffect(() => {
     const area = log.current;
     if (area && area.lastElementChild instanceof HTMLElement) {
-      area.scrollTop = area.lastElementChild.offsetTop;
+      const latestEntry = area.lastElementChild;
+      area.scrollTop = latestEntry.offsetTop - parseFloat(getComputedStyle(latestEntry).marginTop);
     }
   }, [lines]);
   function run(raw: string) {
+    setPreview('');
     const line = raw.trim();
     if (!line) {
       return;
@@ -257,28 +295,27 @@ export function Terminal({ lang }: Props) {
   }
   return (
     <>
-      <button
-        className={s.trigger}
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => {
-          modal.current?.showModal();
-          if (!lines.length) {
-            setLines(['help']);
-          }
-          if (window.matchMedia('(pointer:fine)').matches) {
-            field.current?.focus();
-          }
-        }}
-      >
+      <button className={s.trigger} type="button" aria-haspopup="dialog" onClick={showTerminal}>
         <IconTerminal2 size={18} />
         Terminal
       </button>
-      <dialog ref={modal} className={s.terminal} aria-label="Terminal">
+      <dialog
+        ref={modal}
+        className={s.terminal}
+        aria-label="Terminal"
+        onClose={() => {
+          setActive(false);
+          setPreview('');
+        }}
+      >
+        {active && <MatrixScene {...scene} lang={lang} paused={paused} />}
         <div className={s.bar}>
           <strong>
             <IconTerminal2 size={21} /> leobrqz@portfolio
           </strong>
+          <button type="button" className={s.pause} onClick={() => setPaused(!paused)}>
+            {paused ? (en ? 'Resume' : 'Animar') : en ? 'Pause' : 'Pausar'}
+          </button>
           <button type="button" onClick={close}>
             {en ? 'Close' : 'Sair'} <kbd>Esc</kbd>
             <IconX size={18} />
@@ -290,7 +327,7 @@ export function Terminal({ lang }: Props) {
               <div className={s.echo}>
                 <strong>~/portfolio ❯</strong> {line}
               </div>
-              <Output lang={lang} line={line} run={run} close={close} />
+              <Output lang={lang} line={line} run={run} close={close} preview={setPreview} />
             </div>
           ))}
         </div>

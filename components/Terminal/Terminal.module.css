@@ -23,15 +23,35 @@
 .prompt label,
 .terminal button:hover,
 .terminal a:hover,
+.terminal pre {
+  color: var(--blue);
+}
+
 .wordmark {
   color: var(--blue);
-  font: 700 clamp(46px, 8vw, 100px) / 0.9 var(--font-display);
-  letter-spacing: -0.09em;
+  font: 700 clamp(40px, 6vw, 76px) / 1 var(--font-display);
+  letter-spacing: -0.065em;
   white-space: nowrap;
 }
 
-.terminal pre {
-  color: var(--blue);
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bar,
+.form {
+  position: relative;
+  background: #090d0de6;
+}
+
+.bar .pause {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .terminal {
@@ -48,7 +68,7 @@
   color: var(--paper);
   font: 14px/1.6 var(--font-mono);
   overflow: hidden;
-  --pad: max(5vw, 50vw - 470px);
+  --pad: 5vw;
 }
 
 .terminal[open] {
@@ -97,16 +117,32 @@
 }
 
 .entry {
-  padding-top: 28px;
+  width: min(52vw, 680px);
+  margin: 4vh 0;
+  padding: 20px 26px;
+  background: rgb(5 11 8 / 94%);
+  border: 1px solid #344436;
+  border-radius: 4px;
+  box-shadow: 0 24px 60px #0008;
+  animation: arrive 360ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    transform: perspective(900px) translateZ(-75px) rotateX(6deg);
+    opacity: 0;
+  }
 }
 
 .echo {
-  padding-bottom: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
 }
 
 .banner {
   justify-content: space-between;
-  margin: 18px 0 32px;
+  margin: 18px 0;
   flex-wrap: wrap;
 }
 
@@ -182,7 +218,7 @@
   margin-left: auto;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .trigger {
     font-size: 13px;
   }
@@ -212,7 +248,28 @@
   }
 
   .entry {
-    padding-top: 14px;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 14px;
+  }
+
+  .log {
+    margin-top: min(25dvh, 200px);
+  }
+
+  .log:empty {
+    margin-top: 0;
+  }
+
+  .table button {
+    grid-template-columns: 10ch 1fr auto;
+    padding-inline: 0;
+  }
+
+  .bar,
+  .bar strong {
+    gap: 5px;
+    font-size: 12px;
   }
 
   .banner {
