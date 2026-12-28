@@ -5,7 +5,17 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 export default withBundleAnalyzer({
-  output: 'export',
+  ...(process.env.NODE_ENV === 'development'
+    ? {
+        async rewrites() {
+          return [
+            { source: '/games/gitidle', destination: '/games/gitidle/index.html' },
+            { source: '/GitIdle', destination: 'http://127.0.0.1:5187/GitIdle/index.html' },
+            { source: '/GitIdle/:path*', destination: 'http://127.0.0.1:5187/GitIdle/:path*' },
+          ];
+        },
+      }
+    : { output: 'export' }),
   devIndicators: false,
   reactStrictMode: false,
   experimental: {

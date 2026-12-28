@@ -40,6 +40,9 @@ export function SiteShell({ children, lang }: SiteShellProps) {
               {label}
             </Link>
           ))}
+          <a href="/GitIdle/">
+            GitIdle <IconArrowUpRight size={16} aria-hidden />
+          </a>
         </nav>
         <div className={styles.actions}>
           <Terminal lang={lang} />
