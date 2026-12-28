@@ -94,6 +94,7 @@ export function ProjectIndex({ lang }: { lang: Lang }) {
           <button
             type="button"
             key={repo}
+            data-field-project={repo}
             aria-pressed={i === index}
             aria-controls="cover"
             style={{ color: i === index ? color : undefined }}

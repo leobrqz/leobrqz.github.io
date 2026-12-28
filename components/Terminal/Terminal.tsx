@@ -301,6 +301,7 @@ export function Terminal({ lang }: Props) {
       </button>
       <dialog
         ref={modal}
+        data-matrix-terminal=""
         className={s.terminal}
         aria-label="Terminal"
         onClose={() => {

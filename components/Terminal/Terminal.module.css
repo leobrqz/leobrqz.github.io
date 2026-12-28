@@ -76,6 +76,31 @@
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .terminal {
+    opacity: 0;
+    transition:
+      opacity 360ms ease,
+      display 360ms allow-discrete,
+      overlay 360ms allow-discrete;
+  }
+
+  .terminal[open] {
+    opacity: 1;
+    transition: opacity 420ms 180ms ease-in;
+  }
+
+  @starting-style {
+    .terminal[open] {
+      opacity: 0;
+    }
+  }
+
+  .terminal::backdrop {
+    background: transparent;
+  }
+}
+
 :global(body):has(.terminal[open]) {
   overflow: hidden;
 }

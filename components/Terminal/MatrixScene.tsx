@@ -29,7 +29,7 @@ function frames(cmd: string, query: string, lang: Lang): Frame[] {
           p.displayName?.toLowerCase() !== query
         )
           return [];
-        const stack = [...new Set([...p.languages, ...p.libraries, ...p.tools])];
+        const stack = Array.from(new Set([...p.languages, ...p.libraries, ...p.tools]));
         return [
           {
             mark: p.name.slice(0, 2).toUpperCase(),
@@ -53,9 +53,9 @@ function frames(cmd: string, query: string, lang: Lang): Frame[] {
             p.displayName?.toLowerCase() === query
         );
       if (selected) {
-        const stack = [
-          ...new Set([...selected.languages, ...selected.libraries, ...selected.tools]),
-        ];
+        const stack = Array.from(
+          new Set([...selected.languages, ...selected.libraries, ...selected.tools])
+        );
         if (stack.length) {
           return stack.map((mark, i) => ({
             mark,

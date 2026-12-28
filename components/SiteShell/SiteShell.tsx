@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { IconArrowUp, IconArrowUpRight, IconWorld } from '@tabler/icons-react';
 import { Terminal } from '@/components/Terminal/Terminal';
+import { ParticleField } from './ParticleField';
 import styles from './SiteShell.module.css';
 
 export type SiteShellProps = { children: React.ReactNode; lang: 'pt' | 'en' };
@@ -26,6 +27,7 @@ export function SiteShell({ children, lang }: SiteShellProps) {
   const other = en ? path.slice(3) || '/' : path === '/' ? '/en' : `/en${path}`;
   return (
     <div className={styles.shell} id="top">
+      <ParticleField />
       <a href="#content" className={styles.skip}>
         {en ? 'Skip to content' : 'Pular para o conteúdo'}
       </a>

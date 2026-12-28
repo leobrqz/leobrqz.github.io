@@ -68,19 +68,6 @@ export function HomePage({ lang }: HomePageProps) {
           </article>
         </div>
       </section>
-      <section className={styles.about}>
-        <div>
-          <h2>{en ? 'Off the clock' : 'Fora do teclado'}</h2>
-          <Link href={`${base}/contact`}>
-            {en ? 'Get in touch' : 'Entrar em contato'} <IconArrowUpRight />
-          </Link>
-        </div>
-        <p>
-          {en
-            ? 'I study Computer Science. I also garden, cook and go hiking. What’s playing in the kitchen depends on the day. Sometimes Adriana Calcanhotto, sometimes $uicideboy$.'
-            : 'Estudo Ciência da Computação, cuido de plantas, cozinho e faço trilha. A trilha sonora da cozinha depende do dia. Às vezes é Adriana Calcanhotto, às vezes é $uicideboy$.'}
-        </p>
-      </section>
     </main>
   );
 }

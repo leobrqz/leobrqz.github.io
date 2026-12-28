@@ -195,7 +195,11 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
                   : [];
             return (
               <Reveal key={project.name} delay={Math.min(index * 45, 240)}>
-                <article className={styles.projectRow} id={`project-${project.name}`}>
+                <article
+                  className={styles.projectRow}
+                  id={`project-${project.name}`}
+                  data-field-project={project.name}
+                >
                   <div className={styles.projectIndex}>{String(index + 1).padStart(2, '0')}</div>
                   <div className={styles.projectMain}>
                     <div className={styles.projectHeader}>
