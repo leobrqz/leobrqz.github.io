@@ -7,7 +7,6 @@
   padding: 0;
 }
 
-.eyebrow,
 .listHeading,
 .projectIndex,
 .detailGroup > span,
@@ -18,25 +17,24 @@
 }
 
 .pageIntro {
-  max-width: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
   padding: clamp(54px, 8vw, 100px) 0 54px;
 }
 
-.eyebrow {
-  color: var(--orange);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.pageIntro h1 {
+  margin: 0;
+  font-size: clamp(50px, 7vw, 100px);
+  letter-spacing: -0.075em;
+  line-height: 1.05;
 }
 
-.pageIntro h1 {
-  margin: 16px 0 0;
-  color: var(--paper);
-  font-family: var(--font-display);
-  font-size: clamp(60px, 9vw, 104px);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
+.pageIntro h1::after {
+  content: '.';
+  color: var(--blue);
 }
 
 .pageIntro p {
@@ -302,14 +300,14 @@
 }
 
 .readmeWrapper :global(.markdown-body table tr:nth-child(2n)) {
-  background-color: #111619 !important;
+  background-color: #202335 !important;
 }
 
 .readmeWrapper :global(pre),
 .readmeWrapper :global(code) {
   max-width: 100%;
   overflow: auto;
-  background: #14191d !important;
+  background: #191b29 !important;
 }
 
 .readmeMessage {
@@ -415,4 +413,41 @@
   .detailGroup p {
     font-size: 13px;
   }
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #77776e;
+  border-radius: 32px;
+  padding: 0 18px;
+  width: min(100%, 385px);
+  color: var(--muted);
+}
+
+.search input {
+  background: none;
+  border: none;
+  color: var(--paper);
+  min-width: 0;
+  flex: 1;
+  min-height: 50px;
+  font: inherit;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search:focus-within {
+  outline: 2px solid var(--blue);
+}
+
+.search input:focus {
+  outline: none;
+}
+
+.projectRow:target .projectIndex {
+  color: var(--blue);
 }

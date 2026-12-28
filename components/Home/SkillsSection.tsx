@@ -1,7 +1,6 @@
 import { skills, type SkillItem } from '@/data/skills';
 import { t, type Lang } from '@/lib/i18n';
 import { SkillIcon } from './SkillIcon';
-import styles from './HomePage.module.css';
 import skillStyles from './SkillsSection.module.css';
 
 const CATEGORIES = [
@@ -15,12 +14,9 @@ const CATEGORIES = [
 
 export function SkillsSection({ lang }: { lang: Lang }) {
   return (
-    <section className={styles.section} id="skills" aria-labelledby="skills-title">
-      <div className={styles.sectionHead}>
-        <h2 className={styles.sectionTitle} id="skills-title">
-          {t(lang, 'sections.skills')}
-        </h2>
-      </div>
+    <section className={skillStyles.section} id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">{t(lang, 'sections.skills')}</h2>
+
       <div className={skillStyles.skillsGrid}>
         {CATEGORIES.map((category) => (
           <div className={skillStyles.skillGroup} key={category}>

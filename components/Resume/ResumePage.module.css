@@ -7,7 +7,6 @@
   padding: 0;
 }
 
-.eyebrow,
 .introMeta,
 .toolbar,
 .resumeSection > h2,
@@ -22,21 +21,16 @@
   padding: clamp(54px, 8vw, 100px) 0 34px;
 }
 
-.eyebrow {
-  color: var(--orange);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.pageIntro h1 {
+  margin: 0;
+  font-size: clamp(50px, 7vw, 100px);
+  letter-spacing: -0.075em;
+  line-height: 1.05;
 }
 
-.pageIntro h1 {
-  margin: 18px 0 0;
-  color: var(--paper);
-  font-family: var(--font-display);
-  font-size: clamp(60px, 9vw, 104px);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.88;
+.pageIntro h1::after {
+  content: '.';
+  color: var(--blue);
 }
 
 .pageIntro h1 span {
@@ -85,6 +79,7 @@
 }
 
 .viewToggle {
+  border-radius: 30px;
   display: inline-flex;
   border: 1px solid var(--line);
 }
@@ -101,14 +96,15 @@
   color: var(--muted);
   background: transparent;
   cursor: pointer;
-  font: 14px var(--font-mono);
+  font: 600 14px var(--font-display);
+  border-radius: 30px;
   letter-spacing: 0.06em;
   text-decoration: none;
 }
 
 .viewToggle button[aria-pressed='true'] {
-  color: var(--paper);
-  background: #20262a;
+  color: var(--surface);
+  background: var(--blue);
 }
 
 .viewToggle button:hover,
@@ -433,4 +429,23 @@
   .viewToggle button {
     flex: 1;
   }
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.jump a {
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  line-height: 2;
+}
+
+.jump a:hover {
+  text-decoration: underline;
 }

@@ -20,7 +20,7 @@
 </tr>
 <tr>
 <td><strong>Libraries</strong></td>
-<td>Pixi.js, tsParticles, Framer Motion, Howler, Tabler Icons, circle-flags</td>
+<td>Pixi.js, Howler, react-pdf, pdf.js, Tabler Icons</td>
 </tr>
 <tr>
 <td><strong>Language</strong></td>
@@ -34,10 +34,9 @@
 - **Multilanguage** — Portuguese (default) and English; URL-based routes; language switcher.
 - **Projects** — Repos from GitHub; project page with languages, libs, tools, expandable README.
 - **Resume** — CV with skills, certifications, education; PDF from repo (<code>assets/cv/Leonardo_Briquezi_CV.pdf</code>).
-- **Contact** — GitHub, LinkedIn, email.
-- **Layout** — Floating nav, full-height background, typewriter hero. Nav pills hover glow; mobile drawer with GitHub/LinkedIn below role/education.
-- **Background** — Starfield with parallax; floating asteroids. Content layer on top so the page stays interactive.
-- **Home** — About me, skills grid and recent projects.
+- **Contact** — GitHub, LinkedIn, email and an interactive canvas minigame.
+- **Layout** — Responsive shell with anchor navigation, language switcher, contact link and a keyboard-accessible terminal palette.
+- **Home** — Selected project covers, skills grid, experience summary and off-clock section.
 - **SEO** — Sitemap, robots, per-page meta and OG/Twitter, canonical and hreflang, JSON-LD Person.
 
 
@@ -50,11 +49,11 @@
 |------|---------|
 | <code>assets/</code> | Repo-only: <code>assets/cv/</code> for the resume PDF |
 | <code>app/</code> | Next.js App Router: <code>(pt)</code> and <code>en</code> layouts and pages; <code>sitemap.ts</code>, <code>robots.ts</code> for static SEO files |
-| <code>components/</code> | Shell (FloatingNav, SiteShell), Home, Projects, Resume, Contact; IdeBackground, SpaceBackground (stars), AsteroidLayer; ClientOnlyChildren (hydration); JsonLd (Person schema) |
+| <code>components/</code> | Shell (SiteShell, Terminal), Home, Projects, Resume, Contact; Design; JsonLd (Person schema), AnalyticsTracker |
 | <code>config/</code> | Site and repo constants, repo list; <code>seo.ts</code> for canonical/hreflang helpers |
 | <code>data/</code> | i18n (pt/en), about (home + resume content), contact, skills, resume data |
 | <code>lib/</code> | i18n helper, GitHub API, useProjects hook |
-| <code>public/</code> | Favicon, flags (PT/EN), <code>assets/</code> (icons and other app assets) |
+| <code>public/</code> | Favicons, icons, images, project covers, sounds and documents (PDF and worker) |
 
 
 
@@ -75,14 +74,11 @@ Icons:
 - [SQL Icon](https://icons8.com/icon/J6KcaRLsTgpZ/sql) by [Icons8](https://icons8.com/)
 - [Tabler Icons](https://tabler.io/icons)
 - [Simple Icons](https://simpleicons.org/) 
-- [Circle Flags](https://github.com/HatScripts/circle-flags)
 - [Font Awesome](https://fontawesome.com/)
 - [Wikimedia Commons](https://commons.wikimedia.org/)
 - [SVG Repo](https://www.svgrepo.com/) 
 - [Python Software Foundation](https://www.python.org/community/logos/)
 
 Assets:
-- [Space Background](https://space-spheremaps.itch.io/pixelart-starfields)
-- [Space Background Generator](deep-fold.itch.io/space-background-generator)
 - [Space Ships](https://disruptorart.itch.io/tiny-ships-free-spaceships)
 - [Sound Effects](https://mixkit.co/)

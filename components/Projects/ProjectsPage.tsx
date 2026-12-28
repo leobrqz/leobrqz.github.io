@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { IconAlertCircle, IconArrowUpRight, IconRefresh } from '@tabler/icons-react';
+import { IconAlertCircle, IconArrowUpRight, IconRefresh, IconSearch } from '@tabler/icons-react';
 import { Anchor, Box, Container } from '@mantine/core';
 import { Reveal } from '@/components/Design/Reveal';
 import { getFallbackProjects } from '@/data/project_fallback';
@@ -39,6 +39,15 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
   const projects =
     state.status === 'success' && state.projects.length ? state.projects : fallbackProjects;
 
+  const [query, setQuery] = useState('');
+  const searchLabel =
+    lang === 'en' ? 'Search by project or technology' : 'Buscar por projeto ou tecnologia';
+  const results = projects.filter((p) =>
+    [p.name, p.displayName, p.language, ...p.languages, ...p.libraries, ...p.tools]
+      .join(' ')
+      .toLowerCase()
+      .includes(query.toLowerCase().trim())
+  );
   const onToggleReadme = useCallback(
     (name: string, show: boolean) => {
       if (!show) {
@@ -115,8 +124,17 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
     <Box component="main" className={styles.projectsPage}>
       <Container className={styles.projectsContainer}>
         <header className={styles.pageIntro}>
-          <span className={styles.eyebrow}>{lang === 'en' ? 'PROJECTS' : 'PROJETOS'}</span>
           <h1>{t(lang, 'pages.projects')}</h1>
+          <label className={styles.search}>
+            <IconSearch size={21} />
+            <input
+              aria-label={searchLabel}
+              type="search"
+              placeholder={searchLabel}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
         </header>
 
         {state.status === 'loading' && (
@@ -152,11 +170,21 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
           </div>
         )}
 
-        <div className={styles.listHeading}>
-          <span>{lang === 'en' ? 'REPOSITORIES' : 'REPOSITÓRIOS'}</span>
+        <div role="status" className={styles.listHeading}>
+          <span>
+            {lang === 'en' ? 'REPOSITORIES' : 'REPOSITÓRIOS'} · {results.length}
+          </span>
         </div>
         <div className={styles.projectList}>
-          {projects.map((project, index) => {
+          {!results.length && query && (
+            <p>
+              {lang === 'en' ? 'No matching projects.' : 'Nenhum projeto encontrado.'}{' '}
+              <button className={styles.retryButton} type="button" onClick={() => setQuery('')}>
+                {lang === 'en' ? 'Clear search' : 'Limpar busca'}
+              </button>
+            </p>
+          )}
+          {results.map((project, index) => {
             const readme = readmeOpen[project.name] ?? { status: 'idle' as const };
             const languages = project.languageBreakdown.length
               ? project.languageBreakdown.map(({ name }) => name)
@@ -167,7 +195,11 @@ export function ProjectsPage({ lang }: ProjectsPageProps) {
                   : [];
             return (
               <Reveal key={project.name} delay={Math.min(index * 45, 240)}>
-                <article className={styles.projectRow} id={`project-${project.name}`}>
+                <article
+                  className={styles.projectRow}
+                  id={`project-${project.name}`}
+                  data-field-project={project.name}
+                >
                   <div className={styles.projectIndex}>{String(index + 1).padStart(2, '0')}</div>
                   <div className={styles.projectMain}>
                     <div className={styles.projectHeader}>

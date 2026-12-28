@@ -39,16 +39,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt" {...mantineHtmlProps}>
       <head>
-        <ColorSchemeScript defaultColorScheme="dark" />
+        <ColorSchemeScript forceColorScheme="dark" />
         <script
           dangerouslySetInnerHTML={{
             __html:
               "document.documentElement.lang = location.pathname.startsWith('/en') ? 'en' : 'pt';",
           }}
         />
-        <link rel="icon" type="image/x-icon" href="/assets/favicons/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png" />
+        <link rel="icon" type="image/svg+xml" href="/imgs/lb.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width" />
@@ -66,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <MantineProvider theme={theme} defaultColorScheme="dark">
+        <MantineProvider theme={theme} forceColorScheme="dark">
           {children}
         </MantineProvider>
         <JsonLd />

@@ -1,12 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  IconArrowUpRight,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconMail,
-} from '@tabler/icons-react';
+import { IconArrowUpRight, IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react';
 import { Anchor, Box, Container } from '@mantine/core';
 import { Reveal } from '@/components/Design/Reveal';
 import { contact } from '@/data';
@@ -18,13 +13,6 @@ import styles from './ContactPage.module.css';
 export type ContactPageProps = { lang: Lang };
 
 const LINKS = [
-  {
-    key: 'email',
-    label: 'Email',
-    value: contact.email,
-    href: `mailto:${contact.email}`,
-    icon: IconMail,
-  },
   {
     key: 'github',
     label: 'GitHub',
@@ -49,21 +37,23 @@ export function ContactPage({ lang }: ContactPageProps) {
       <Container className={styles.contactContainer}>
         <Reveal>
           <header className={styles.contactIntro}>
-            <span className={styles.eyebrow}>03 / {lang === 'en' ? 'CONTACT' : 'CONTATO'}</span>
-            <h1>{lang === 'en' ? 'Contact' : 'Contato'}</h1>
-            <p>
-              {lang === 'en'
-                ? "Have a project, opportunity or idea to discuss? I'd be glad to hear from you."
-                : 'Para falar sobre um projeto, uma oportunidade ou c\u00f3digo, me encontre por aqui.'}
-            </p>
-            <Anchor
-              className={styles.emailFeature}
-              href={`mailto:${contact.email}`}
-              onClick={() => trackEvent('email')}
-            >
-              {contact.email}
-              <IconArrowUpRight size={21} />
-            </Anchor>
+            <div>
+              <h1>{lang === 'en' ? 'Contact' : 'Contato'}</h1>
+              <p>
+                {lang === 'en'
+                  ? "Have a project, opportunity or idea to discuss? I'd be glad to hear from you."
+                  : 'Para falar sobre um projeto, uma oportunidade ou c\u00f3digo, me encontre por aqui.'}
+              </p>
+              <Anchor
+                className={styles.emailFeature}
+                href={`mailto:${contact.email}`}
+                onClick={() => trackEvent('email')}
+              >
+                {contact.email}
+                <IconArrowUpRight size={21} />
+              </Anchor>
+            </div>
+            <div className={styles.bay} aria-hidden="true" />
           </header>
         </Reveal>
         <div className={styles.contactRule}>
@@ -74,21 +64,15 @@ export function ContactPage({ lang }: ContactPageProps) {
             <Anchor
               key={key}
               href={href}
-              target={key === 'email' ? undefined : '_blank'}
-              rel={key === 'email' ? undefined : 'noopener noreferrer'}
+              target="_blank"
+              rel="noopener noreferrer"
               className={styles.contactLink}
-              onClick={() =>
-                key === 'github'
-                  ? trackEvent('github')
-                  : key === 'linkedin'
-                    ? trackEvent('linkedin')
-                    : trackEvent('email')
-              }
+              onClick={() => trackEvent(key)}
             >
               <span className={styles.linkIndex}>{String(index + 1).padStart(2, '0')}</span>
               <Icon className={styles.linkIcon} size={20} stroke={1.5} />
               <span className={styles.linkCopy}>
-                <strong>{key === 'email' ? t(lang, 'contact.send_email') : label}</strong>
+                <strong>{label}</strong>
                 <small>{value}</small>
               </span>
               <IconArrowUpRight className={styles.linkArrow} size={19} />
