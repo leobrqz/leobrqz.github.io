@@ -7,8 +7,8 @@ Languages: Portuguese (default, https://leobrqz.com/) and English (https://leobr
 
 ## Main pages
 
-- [Home PT](https://leobrqz.com/): portfolio and résumé overview, selected projects, experience and stack.
-- [Home EN](https://leobrqz.com/en/): English version of the portfolio and résumé overview.
+- [Home PT](https://leobrqz.com/): selected projects, experience, education and stack.
+- [Home EN](https://leobrqz.com/en/): English version of the home page.
 - [Projects PT](https://leobrqz.com/projects): projects, repositories, technologies and release downloads.
 - [Projects EN](https://leobrqz.com/en/projects): English list of projects and repositories.
 - [Resume PT](https://leobrqz.com/resume): experience, education, skills, certifications and languages.

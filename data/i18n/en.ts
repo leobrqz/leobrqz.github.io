@@ -77,7 +77,7 @@ export const en = {
     location: 'Location',
     date_range: 'Date Range',
     description_home:
-      'Portfolio and résumé of Leonardo Briquezi, full stack developer in Florianópolis: projects, backend, APIs, automations and AI integrations.',
+      'Leonardo Briquezi is a full stack developer in Florianópolis focused on backend, APIs, automations and AI integrations. Explore projects, experience, education and stack.',
     description_projects:
       'Projects and repositories by Leonardo Briquezi: Mallard, WindFull, Homie, Argos, Lyrics Please and other open-source tools.',
     description_resume:

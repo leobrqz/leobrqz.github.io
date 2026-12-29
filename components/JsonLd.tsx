@@ -53,7 +53,8 @@ const jsonLd = {
       '@id': websiteId,
       url: SITE_URL,
       name: SITE_TITLE,
-      description: 'Portfólio e currículo bilíngue de Leonardo Briquezi, desenvolvedor full stack.',
+      description:
+        'Site pessoal bilíngue de Leonardo Briquezi, desenvolvedor full stack em Florianópolis.',
       inLanguage: ['pt-BR', 'en'],
       publisher: { '@id': personId },
     },

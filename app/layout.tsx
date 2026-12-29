@@ -12,7 +12,7 @@ import { theme } from '@/theme';
 
 const DEFAULT_TITLE = 'Leonardo Briquezi — Desenvolvedor Full Stack';
 const DEFAULT_DESCRIPTION =
-  'Portfólio e currículo de Leonardo Briquezi, desenvolvedor full stack em Florianópolis: projetos, backend, APIs, automações e integrações com IA.';
+  'Leonardo Briquezi é desenvolvedor full stack em Florianópolis, com foco em backend, APIs, automações e integrações com IA. Conheça projetos, experiência, formação e stack.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
