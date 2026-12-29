@@ -1,5 +1,7 @@
 'use client';
 
+import 'github-markdown-css/github-markdown-dark.css';
+
 import { useEffect, useId, useRef, useState } from 'react';
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { Box } from '@mantine/core';

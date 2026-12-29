@@ -17,7 +17,7 @@ function frames(cmd: string, query: string, lang: Lang): Frame[] {
       return [];
     case 'help':
       return [
-        { mark: 'LB', image: '/imgs/lb.svg', title: contact.name, detail: '@' + contact.github },
+        { mark: 'LB', image: '/imgs/lb.svg', title: contact.name, detail: `@${contact.github}` },
       ];
     case 'project':
     case 'projects': {
@@ -27,19 +27,22 @@ function frames(cmd: string, query: string, lang: Lang): Frame[] {
           Number(query) !== i + 1 &&
           p.name.toLowerCase() !== query &&
           p.displayName?.toLowerCase() !== query
-        )
+        ) {
           return [];
+        }
         const stack = Array.from(new Set([...p.languages, ...p.libraries, ...p.tools]));
         return [
           {
             mark: p.name.slice(0, 2).toUpperCase(),
             image: PROJECT_LOGOS[p.name],
-            title: String(i + 1).padStart(2, '0') + ' / ' + (p.displayName || p.name),
+            title: `${String(i + 1).padStart(2, '0')} / ${p.displayName || p.name}`,
             detail: stack.slice(0, 4).join(' + ') || p.name,
           },
         ];
       });
-      if (items.length) return items;
+      if (items.length) {
+        return items;
+      }
       break;
     }
     case 'skills': {
@@ -104,8 +107,8 @@ function frames(cmd: string, query: string, lang: Lang): Frame[] {
     case 'contact':
       return [
         { mark: '@', title: 'E-mail', detail: contact.email },
-        { mark: 'git', title: 'GitHub', detail: 'github.com/' + contact.github },
-        { mark: 'in', title: 'LinkedIn', detail: 'linkedin.com/in/' + contact.linkedin },
+        { mark: 'git', title: 'GitHub', detail: `github.com/${contact.github}` },
+        { mark: 'in', title: 'LinkedIn', detail: `linkedin.com/in/${contact.linkedin}` },
       ];
     case 'pato':
       return [{ mark: '<(o )___', title: '( ._> /', detail: en ? 'quack.' : 'quá.' }];
@@ -126,7 +129,9 @@ function raster(frame: Frame, image?: HTMLImageElement) {
   buffer.width = columns;
   buffer.height = rows;
   const pen = buffer.getContext('2d');
-  if (!pen) return [];
+  if (!pen) {
+    return [];
+  }
   pen.fillStyle = 'white';
   if (image) {
     const width = frame.mark === 'LB' ? 66 : 46;
@@ -134,7 +139,7 @@ function raster(frame: Frame, image?: HTMLImageElement) {
   } else {
     pen.textAlign = 'center';
     pen.textBaseline = 'middle';
-    pen.font = 'bold ' + Math.min(46, 114 / frame.mark.length) + 'px monospace';
+    pen.font = `bold ${Math.min(46, 114 / frame.mark.length)}px monospace`;
     pen.fillText(frame.mark, 38, 24, 74);
   }
   const pixels = pen.getImageData(0, 0, columns, rows).data;
@@ -154,10 +159,13 @@ export function MatrixScene({ cmd, query, lang, paused }: Props) {
   useEffect(() => {
     const el = canvas.current;
     const ctx = el?.getContext('2d');
-    if (!el || !ctx) return;
+    if (!el || !ctx) {
+      return;
+    }
     const slides = frames(cmd, query, lang);
+    const noise = Float64Array.from({ length: columns * rows }, (_, i) => seed(i));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const key = cmd + ' ' + query;
+    const key = `${cmd} ${query}`;
     const position = playback.current;
     let current = position.key === key ? position.index : 0,
       elapsed = position.key === key ? position.elapsed : 0,
@@ -169,7 +177,9 @@ export function MatrixScene({ cmd, query, lang, paused }: Props) {
     let pending: HTMLImageElement | undefined;
     const select = () => {
       const slide = slides[current];
-      if (pending) pending.onload = null;
+      if (pending) {
+        pending.onload = null;
+      }
       target = slide ? raster(slide) : [];
       if (slide?.image) {
         const image = new Image();
@@ -183,8 +193,12 @@ export function MatrixScene({ cmd, query, lang, paused }: Props) {
     };
     const draw = (now: number) => {
       const still = paused || reduced.matches;
-      if (!still) raf = requestAnimationFrame(draw);
-      if (!still && now - last < 33) return;
+      if (!still) {
+        raf = requestAnimationFrame(draw);
+      }
+      if (!still && now - last < 33) {
+        return;
+      }
       const dt = still ? 0 : Math.min(0.06, (now - last) / 1000);
       last = now;
       clock.current += dt;
@@ -221,7 +235,9 @@ export function MatrixScene({ cmd, query, lang, paused }: Props) {
         const head = (seed(col + 1) * 1800 + time * (24 + seed(col + 3) * 74)) % (h + 420);
         for (let k = 0; k < 26; k++) {
           const py = head - k * 15;
-          if (py < 0 || py > h) continue;
+          if (py < 0 || py > h) {
+            continue;
+          }
           const dist = Math.hypot(px - x, py - y);
           ctx.globalAlpha =
             (1 - k / 26) * (k === 0 ? 0.73 : 0.29) * Math.min(1, dist / (step * 48));
@@ -233,36 +249,46 @@ export function MatrixScene({ cmd, query, lang, paused }: Props) {
           );
         }
       }
-      ctx.font = 'bold ' + Math.max(3, step * 1.18) + 'px monospace';
+      ctx.font = `bold ${Math.max(3, step * 1.18)}px monospace`;
       const glyphs = slide?.mark.toUpperCase() || '01';
       for (let i = 0; i < field.current.length; i++) {
         const col = i % columns,
           row = Math.floor(i / columns);
-        const glow = (field.current[i] +=
+        const glow =
+          field.current[i] +
           ((target[i] || 0) - field.current[i]) *
-          (still ? 1 : Math.min(1, dt * (5 + seed(i) * 12))));
-        if (glow < 0.05) continue;
+            (still ? 1 : Math.min(1, dt * (5 + noise[i] * 12)));
+        field.current[i] = glow;
+        if (glow < 0.05) {
+          continue;
+        }
         const px = x + (col - 37.5) * step;
         const py = y + (row - 22.5) * step;
-        const distance = Math.hypot(px - pointerX, py - pointerY);
-        const lift = still ? 0 : Math.max(0, 1 - distance / 85);
+        const dx = px - pointerX;
+        const dy = py - pointerY;
+        const lift =
+          still || Math.abs(dx) >= 85 || Math.abs(dy) >= 85
+            ? 0
+            : Math.max(0, 1 - Math.hypot(dx, dy) / 85);
         const scan = (row + time * 13) % 55 < 2;
-        ctx.globalAlpha = Math.min(1, glow * (0.76 + seed(i) * 0.38) + lift);
+        ctx.globalAlpha = Math.min(1, glow * (0.76 + noise[i] * 0.38) + lift);
         ctx.fillStyle = scan || lift > 0.3 ? '#f6ffe6' : glow > 0.7 ? '#dcff58' : '#79fa90';
         const glyph =
-          seed(i) > 0.5
+          noise[i] > 0.5
             ? glyphs[i % glyphs.length]
             : alphabet[(i + Math.floor(time * 4)) % alphabet.length];
         ctx.fillText(glyph, px, py - lift * 12 - (1 - glow) * step * 2);
       }
       ctx.globalAlpha = 1;
-      if (!slide) return;
+      if (!slide) {
+        return;
+      }
       const caption = y + step * 23 + (mobile ? 13 : 32);
       const maxWidth = mobile ? w * 0.88 : (w - x) * 1.8;
       ctx.fillStyle = '#efffe4';
-      ctx.font = 'bold ' + (mobile ? 12 : 17) + 'px monospace';
+      ctx.font = `bold ${mobile ? 12 : 17}px monospace`;
       ctx.fillText(slide.title, x, caption, maxWidth);
-      ctx.font = (mobile ? 10 : 13) + 'px monospace';
+      ctx.font = `${mobile ? 10 : 13}px monospace`;
       ctx.fillStyle = '#beec91';
       ctx.fillText(slide.detail, x, caption + (mobile ? 16 : 25), maxWidth);
       if (!mobile && slides.length > 1) {
@@ -285,7 +311,9 @@ export function MatrixScene({ cmd, query, lang, paused }: Props) {
     reduced.addEventListener('change', redraw);
     return () => {
       playback.current = { key, index: current, elapsed };
-      if (pending) pending.onload = null;
+      if (pending) {
+        pending.onload = null;
+      }
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('resize', redraw);

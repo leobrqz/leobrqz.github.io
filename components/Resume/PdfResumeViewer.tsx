@@ -20,22 +20,20 @@ export function PdfResumeViewer({ lang }: { lang: Lang }) {
       return;
     }
 
-    const measure = () => {
-      const nextWidth = element.getBoundingClientRect().width;
-      if (nextWidth > 0) {
-        setWidth(nextWidth);
+    const update = (size: number) => {
+      if (size > 0) {
+        setWidth(Math.min(size, 920));
       }
     };
-
+    const measure = () => update(element.getBoundingClientRect().width);
     measure();
-    window.addEventListener('resize', measure);
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
-    observer?.observe(element);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', measure);
-    };
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const observer = new ResizeObserver(([entry]) => update(entry.contentRect.width));
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
   const retry = () => {
     setStatus('loading');
@@ -77,7 +75,7 @@ export function PdfResumeViewer({ lang }: { lang: Lang }) {
               <Page
                 key={`${attempt}-${index}`}
                 pageNumber={index + 1}
-                width={Math.min(width, 920)}
+                width={width}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
               />
