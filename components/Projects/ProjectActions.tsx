@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { IconArrowUpRight, IconDownload } from '@tabler/icons-react';
+import { IconArrowUpRight, IconDownload, IconWorld } from '@tabler/icons-react';
 import { detectBrowserFamily, type BrowserFamily } from '@/lib/browser';
 import { type Lang } from '@/lib/i18n';
 import styles from './ProjectActions.module.css';
@@ -14,6 +14,7 @@ const REMOTE_CONTROL_REPOSITORY = 'OpenRemoteControl';
 const WINDFULL_REPOSITORY = 'Windfull';
 const JOB_APPLIES_TRACKER_REPOSITORY = 'JobAppliesTracker';
 const LYRICS_INSTALL_URL = 'https://addons.mozilla.org/en-US/firefox/addon/lyrics-please/';
+const MALLARD_SITE_URL = 'https://mallard.leobrqz.com';
 const MALLARD_RELEASES_URL = 'https://github.com/leobrqz/Mallard/releases/latest';
 const ARGOS_DOWNLOAD_URL =
   'https://github.com/leobrqz/argos/releases/latest/download/Argos-Setup-x64.exe';
@@ -22,6 +23,9 @@ const REMOTE_CONTROL_RELEASES_URL = 'https://github.com/leobrqz/OpenRemoteContro
 const WINDFULL_RELEASES_URL = 'https://github.com/leobrqz/Windfull/releases/latest';
 const JOB_APPLIES_TRACKER_RELEASES_URL =
   'https://github.com/leobrqz/JobAppliesTracker/releases/latest';
+const PROJECT_SITE_URLS: Partial<Record<string, string>> = {
+  [MALLARD_REPOSITORY]: MALLARD_SITE_URL,
+};
 const PROJECT_DOWNLOAD_URLS: Partial<Record<string, string>> = {
   [MALLARD_REPOSITORY]: MALLARD_RELEASES_URL,
   [ARGOS_REPOSITORY]: ARGOS_DOWNLOAD_URL,
@@ -77,20 +81,35 @@ export function ProjectActions({
     );
   }
 
+  const siteUrl = PROJECT_SITE_URLS[repoName];
   const downloadUrl = PROJECT_DOWNLOAD_URLS[repoName];
-  if (downloadUrl) {
+  if (siteUrl || downloadUrl) {
     return (
       <div className={actionsClassName}>
-        <a
-          className={styles.actionLink}
-          href={downloadUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <IconDownload size={18} aria-hidden="true" />
-          {lang === 'en' ? 'Download' : 'Baixar'}
-          <IconArrowUpRight size={18} aria-hidden="true" />
-        </a>
+        {siteUrl && (
+          <a
+            className={styles.actionLink}
+            href={siteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <IconWorld size={18} aria-hidden="true" />
+            {lang === 'en' ? 'Open site' : 'Abrir site'}
+            <IconArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        )}
+        {downloadUrl && (
+          <a
+            className={styles.actionLink}
+            href={downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <IconDownload size={18} aria-hidden="true" />
+            {lang === 'en' ? 'Download' : 'Baixar'}
+            <IconArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        )}
       </div>
     );
   }

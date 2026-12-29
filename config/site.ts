@@ -4,7 +4,7 @@ export const GITHUB_USERNAME: string = 'leobrqz';
 
 export const GITHUB_REPO: string = 'leobrqz.github.io';
 
-export const SITE_URL: string = 'https://leonardobriquezi.me';
+export const SITE_URL: string = 'https://leobrqz.com';
 
 export const SITE_TITLE: string = 'Leonardo Briquezi';
 

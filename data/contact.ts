@@ -4,5 +4,5 @@ export const contact = {
   location: 'Florianópolis, Santa Catarina',
   github: 'leobrqz',
   linkedin: 'leonardobri',
-  portfolio: 'https://leonardobriquezi.me',
+  portfolio: 'https://leobrqz.com',
 } as const;

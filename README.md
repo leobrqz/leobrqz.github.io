@@ -5,7 +5,7 @@
 </div>
 <div align="center">
   <h2>
-  <a href="https://leonardobriquezi.me">leonardobriquezi.me</a>
+  <a href="https://leobrqz.com">leobrqz.com</a>
 </h2>
 </div>
 

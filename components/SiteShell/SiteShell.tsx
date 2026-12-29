@@ -42,7 +42,7 @@ export function SiteShell({ children, lang }: SiteShellProps) {
               {label}
             </Link>
           ))}
-          <a href="/GitIdle/">
+          <a href="https://gitidle.leobrqz.com">
             GitIdle <IconArrowUpRight size={16} aria-hidden />
           </a>
         </nav>
