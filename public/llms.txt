@@ -1,0 +1,45 @@
+# Leonardo Briquezi
+
+> Full stack developer based in Florianópolis, Brazil, focused on backend, APIs, workflow automations and AI integrations. Computer Science student at Estácio.
+
+Canonical site: https://leobrqz.com
+Languages: Portuguese (default, https://leobrqz.com/) and English (https://leobrqz.com/en/)
+
+## Main pages
+
+- [Home PT](https://leobrqz.com/): portfolio and résumé overview, selected projects, experience and stack.
+- [Home EN](https://leobrqz.com/en/): English version of the portfolio and résumé overview.
+- [Projects PT](https://leobrqz.com/projects): projects, repositories, technologies and release downloads.
+- [Projects EN](https://leobrqz.com/en/projects): English list of projects and repositories.
+- [Resume PT](https://leobrqz.com/resume): experience, education, skills, certifications and languages.
+- [Resume EN](https://leobrqz.com/en/resume): English résumé.
+- [Contact PT](https://leobrqz.com/contact): email, GitHub and LinkedIn.
+- [Contact EN](https://leobrqz.com/en/contact): English contact page.
+
+## Selected projects
+
+- Mallard: self-hosted Minecraft server panel built with Python and Svelte. Site: https://mallard.leobrqz.com
+- GitIdle: idle game project. Site: https://gitidle.leobrqz.com
+- Argos: local Windows dashboard for comparing Instagram follower changes and visualizing connections.
+- Homie: shared household management web and Android app.
+- WindFull: Android app for controlling Samsung WindFree air conditioners through a local Windows host.
+- Lyrics, Please: Firefox extension for finding lyrics, translating them and saving favorites.
+- OpenRemoteControl: Android app that controls a Windows PC as mouse, keyboard and media remote.
+- JobAppliesTracker: job application tracking platform.
+
+## Facts
+
+- Name: Leonardo Briquezi
+- Role: Full Stack Developer / Full Stack & AI Engineer
+- Location: Florianópolis, Santa Catarina, Brazil
+- Current role: InfityWorks
+- Education: Bachelor's in Computer Science at Estácio (2024–2027)
+- Core stack: Python, TypeScript, React, Next.js, FastAPI, Node.js, PostgreSQL, Docker, AWS, Cloudflare, LangChain, OpenAI
+- GitHub: https://github.com/leobrqz
+- LinkedIn: https://linkedin.com/in/leonardobri
+- Email: leonardobriquezi01@gmail.com
+
+## Machine-readable resources
+
+- Sitemap: https://leobrqz.com/sitemap.xml
+- Robots: https://leobrqz.com/robots.txt

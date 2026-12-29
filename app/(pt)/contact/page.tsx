@@ -1,28 +1,15 @@
 import { ContactPage } from '@/components/Contact/ContactPage';
-import { getAlternates } from '@/config/seo';
-import { pt } from '@/data/i18n';
+import { createPageMetadata } from '@/config/seo';
+import { pt as t } from '@/data/i18n';
 
-const locale = 'pt';
-const pathKey = 'contact';
-const alternates = getAlternates(locale, pathKey);
+const metadataBase = createPageMetadata({
+  locale: 'pt',
+  pathKey: 'contact',
+  title: t.pages.contact,
+  description: t.meta.description_contact,
+});
 
-export const metadata = {
-  title: pt.pages.contact,
-  description: pt.meta.description_contact,
-  alternates: {
-    canonical: alternates.canonical,
-    languages: alternates.languages,
-  },
-  openGraph: {
-    url: alternates.canonical,
-    title: pt.pages.contact,
-    description: pt.meta.description_contact,
-  },
-  twitter: {
-    title: pt.pages.contact,
-    description: pt.meta.description_contact,
-  },
-};
+export const metadata = metadataBase;
 
 export default function ContactPt() {
   return <ContactPage lang="pt" />;

@@ -1,28 +1,15 @@
 import { ProjectsPage } from '@/components/Projects/ProjectsPage';
-import { getAlternates } from '@/config/seo';
-import { pt } from '@/data/i18n';
+import { createPageMetadata } from '@/config/seo';
+import { pt as t } from '@/data/i18n';
 
-const locale = 'pt';
-const pathKey = 'projects';
-const alternates = getAlternates(locale, pathKey);
+const metadataBase = createPageMetadata({
+  locale: 'pt',
+  pathKey: 'projects',
+  title: t.pages.projects,
+  description: t.meta.description_projects,
+});
 
-export const metadata = {
-  title: pt.pages.projects,
-  description: pt.meta.description_projects,
-  alternates: {
-    canonical: alternates.canonical,
-    languages: alternates.languages,
-  },
-  openGraph: {
-    url: alternates.canonical,
-    title: pt.pages.projects,
-    description: pt.meta.description_projects,
-  },
-  twitter: {
-    title: pt.pages.projects,
-    description: pt.meta.description_projects,
-  },
-};
+export const metadata = metadataBase;
 
 export default function ProjectsPt() {
   return <ProjectsPage lang="pt" />;

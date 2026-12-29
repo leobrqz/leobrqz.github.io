@@ -1,28 +1,16 @@
 import { HomePage } from '@/components/Home/HomePage';
-import { getAlternates } from '@/config/seo';
-import { en } from '@/data/i18n';
+import { createPageMetadata } from '@/config/seo';
+import { en as t } from '@/data/i18n';
 
-const locale = 'en';
-const pathKey = 'home';
-const alternates = getAlternates(locale, pathKey);
+const metadataBase = createPageMetadata({
+  locale: 'en',
+  pathKey: 'home',
+  title: 'Leonardo Briquezi — Full Stack Developer',
+  absoluteTitle: 'Leonardo Briquezi — Full Stack Developer',
+  description: t.meta.description_home,
+});
 
-export const metadata = {
-  title: en.pages.home,
-  description: en.meta.description_home,
-  alternates: {
-    canonical: alternates.canonical,
-    languages: alternates.languages,
-  },
-  openGraph: {
-    url: alternates.canonical,
-    title: en.pages.home,
-    description: en.meta.description_home,
-  },
-  twitter: {
-    title: en.pages.home,
-    description: en.meta.description_home,
-  },
-};
+export const metadata = metadataBase;
 
 export default function HomeEn() {
   return <HomePage lang="en" />;

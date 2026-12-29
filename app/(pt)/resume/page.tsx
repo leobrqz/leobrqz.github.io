@@ -1,28 +1,15 @@
 import { ResumePage } from '@/components/Resume/ResumePage';
-import { getAlternates } from '@/config/seo';
-import { pt } from '@/data/i18n';
+import { createPageMetadata } from '@/config/seo';
+import { pt as t } from '@/data/i18n';
 
-const locale = 'pt';
-const pathKey = 'resume';
-const alternates = getAlternates(locale, pathKey);
+const metadataBase = createPageMetadata({
+  locale: 'pt',
+  pathKey: 'resume',
+  title: t.pages.resume,
+  description: t.meta.description_resume,
+});
 
-export const metadata = {
-  title: pt.pages.resume,
-  description: pt.meta.description_resume,
-  alternates: {
-    canonical: alternates.canonical,
-    languages: alternates.languages,
-  },
-  openGraph: {
-    url: alternates.canonical,
-    title: pt.pages.resume,
-    description: pt.meta.description_resume,
-  },
-  twitter: {
-    title: pt.pages.resume,
-    description: pt.meta.description_resume,
-  },
-};
+export const metadata = metadataBase;
 
 export default function ResumePt() {
   return <ResumePage lang="pt" />;

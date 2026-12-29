@@ -1,46 +1,69 @@
-import '@mantine/core/styles/baseline.css';
-import '@mantine/core/styles/global.css';
-import '@mantine/core/styles/default-css-variables.css';
-import '@mantine/core/styles/UnstyledButton.css';
-import '@mantine/core/styles/Loader.css';
-import '@mantine/core/styles/Text.css';
-import '@mantine/core/styles/Anchor.css';
-import '@mantine/core/styles/Button.css';
-import '@mantine/core/styles/Container.css';
-import '@mantine/core/styles/Stack.css';
-import '@mantine/core/styles/Title.css';
-import '@fontsource-variable/space-grotesk';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/600.css';
-
 import React from 'react';
+import type { Metadata, Viewport } from 'next';
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 
 import '@/components/Design/global.css';
 
 import { JsonLd } from '@/components/JsonLd';
+import { DEFAULT_OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_ROBOTS } from '@/config/seo';
 import { GOOGLE_ANALYTICS_ID, SITE_TITLE, SITE_URL } from '@/config/site';
 import { theme } from '@/theme';
 
-const DEFAULT_DESCRIPTION = 'Portfolio and resume of Leonardo Briquezi.';
+const DEFAULT_TITLE = 'Leonardo Briquezi — Desenvolvedor Full Stack';
+const DEFAULT_DESCRIPTION =
+  'Portfólio e currículo de Leonardo Briquezi, desenvolvedor full stack em Florianópolis: projetos, backend, APIs, automações e integrações com IA.';
 
-export const metadata = {
-  title: { default: SITE_TITLE, template: SITE_TITLE },
-  description: DEFAULT_DESCRIPTION,
+export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s — ${SITE_TITLE}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_TITLE,
+  authors: [{ name: SITE_TITLE, url: SITE_URL }],
+  creator: SITE_TITLE,
+  publisher: SITE_TITLE,
+  category: 'technology',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: { email: false, address: false, telephone: false },
+  icons: {
+    icon: [{ url: '/imgs/lb.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/assets/favicons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/site.webmanifest',
   openGraph: {
+    type: 'website',
     url: SITE_URL,
     siteName: SITE_TITLE,
-    title: SITE_TITLE,
+    title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    type: 'website',
+    locale: 'pt_BR',
+    alternateLocale: ['en_US'],
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        alt: DEFAULT_TITLE,
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
-    title: SITE_TITLE,
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
+    images: [{ url: DEFAULT_OG_IMAGE, alt: DEFAULT_TITLE }],
   },
+  robots: SITE_ROBOTS,
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#10110f',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,10 +78,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "document.documentElement.lang = location.pathname.startsWith('/en') ? 'en' : 'pt';",
           }}
         />
-        <link rel="icon" type="image/svg+xml" href="/imgs/lb.svg" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width" />
         {/* Google Analytics — plain script tags required for static export */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`} />
         <script

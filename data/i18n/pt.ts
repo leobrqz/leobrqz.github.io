@@ -77,10 +77,14 @@ export const pt = {
   meta: {
     location: 'Localização',
     date_range: 'Período',
-    description_home: 'Portfólio e currículo de Leonardo Briquezi.',
-    description_projects: 'Projetos de Leonardo Briquezi.',
-    description_resume: 'Currículo e CV de Leonardo Briquezi.',
-    description_contact: 'Contato de Leonardo Briquezi.',
+    description_home:
+      'Portfólio e currículo de Leonardo Briquezi, desenvolvedor full stack em Florianópolis: projetos, backend, APIs, automações e integrações com IA.',
+    description_projects:
+      'Projetos e repositórios de Leonardo Briquezi: Mallard, WindFull, Homie, Argos, Lyrics Please e outras ferramentas open source.',
+    description_resume:
+      'Currículo de Leonardo Briquezi: experiência em desenvolvimento full stack, backend, automação e IA, formação, habilidades e certificações.',
+    description_contact:
+      'Fale com Leonardo Briquezi por e-mail, GitHub ou LinkedIn para projetos, oportunidades e colaborações em desenvolvimento de software.',
   },
   sidebar: {
     role: 'Desenvolvedor Fullstack',
